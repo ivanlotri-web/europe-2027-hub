@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>歐洲 2027 旅遊總覽 Hub</title>
+  <title>歐洲 2027 隨身旅遊手冊</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -18,456 +18,378 @@
       color: var(--muted-foreground);
       border-color: var(--border);
     }
-    .tab-idle:hover {
-      color: var(--foreground);
-    }
+    .tab-idle:hover { color: var(--foreground); }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- Sticky Top Header -->
+  <!-- Sticky Header -->
   <header class="sticky top-0 z-30 bg-[var(--background)] border-b border-[var(--border)]">
     <div class="max-w-5xl mx-auto px-3 sm:px-5 pt-3 pb-2 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] truncate">
-            歐洲 2027 行程攻略 Hub
-          </h1>
-          <p class="text-xs text-[var(--muted-foreground)]">
-            2027/01/10 – 02/05 · 26日（24晚）· 2成人（香港特區護照）
-          </p>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">歐洲 2027 隨身手冊</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">1月10日 – 2月5日 · 26日（24晚）· 2成人（香港特區護照）</p>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="countdown-badge" class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] tabular-nums">
-            計算中…
-          </span>
-        </div>
+        <span id="countdown-badge" class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] tabular-nums">
+          計算中…
+        </span>
       </div>
 
-      <!-- Search + Tab Strip -->
       <div class="flex flex-col sm:flex-row sm:items-center gap-2">
         <div class="relative sm:w-56 shrink-0">
-          <input id="global-search" type="search" placeholder="快速搜尋：取消、羅馬、CH、Alipay…"
+          <input id="global-search" type="search" placeholder="搜尋：梵蒂岡、退稅、奧脫福、CH…"
             class="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
         </div>
         <nav id="tab-bar" class="flex gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap pb-0.5 flex-1">
           <button data-tab="overview" class="tab-btn tab-active rounded-full border px-3 py-1.5 text-xs font-medium transition">📋 總覽 & 死線</button>
-          <button data-tab="itinerary" class="tab-btn tab-idle rounded-full border px-3 py-1.5 text-xs font-medium transition">🗺️ 逐城攻略</button>
-          <button data-tab="tickets" class="tab-btn tab-idle rounded-full border px-3 py-1.5 text-xs font-medium transition">⚽ 球賽 & 門票</button>
-          <button data-tab="money" class="tab-btn tab-idle rounded-full border px-3 py-1.5 text-xs font-medium transition">💳 付款 & 現金</button>
-          <button data-tab="stays" class="tab-btn tab-idle rounded-full border px-3 py-1.5 text-xs font-medium transition">🏨 酒店 & 交通</button>
-          <button data-tab="shopping" class="tab-btn tab-idle rounded-full border px-3 py-1.5 text-xs font-medium transition">🛍️ 掃貨 & 品牌</button>
+          <button data-tab="itinerary" class="tab-btn tab-idle rounded-full border px-3 py-1.5 text-xs font-medium transition">🗺️ 逐日行程</button>
+          <button data-tab="tickets" class="tab-btn tab-idle rounded-full border px-3 py-1.5 text-xs font-medium transition">⚽ 睇波 & 門票</button>
+          <button data-tab="stays" class="tab-btn tab-idle rounded-full border px-3 py-1.5 text-xs font-medium transition">🏨 住宿 & 交通</button>
+          <button data-tab="money" class="tab-btn tab-idle rounded-full border px-3 py-1.5 text-xs font-medium transition">💳 付款 & 匯率</button>
+          <button data-tab="shopping" class="tab-btn tab-idle rounded-full border px-3 py-1.5 text-xs font-medium transition">🛍️ 掃貨指南</button>
           <button data-tab="packing" class="tab-btn tab-idle rounded-full border px-3 py-1.5 text-xs font-medium transition">🧳 執喼清單</button>
         </nav>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-3 sm:px-5 py-4 space-y-5 pb-12">
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 py-4 space-y-4 pb-14">
     <div id="search-banner" class="hidden rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs text-[var(--muted-foreground)] flex items-center justify-between">
-      <span>正在顯示符合「<strong id="search-term" class="text-[var(--foreground)]"></strong>」嘅內容（所有分頁）</span>
-      <button id="clear-search" class="text-[var(--link)] font-medium hover:underline">清除搜尋</button>
+      <span>顯示符合「<strong id="search-term" class="text-[var(--foreground)]"></strong>」嘅內容</span>
+      <button id="clear-search" class="text-[var(--link)] font-medium hover:underline">清除</button>
     </div>
 
     <!-- ==================== TAB 1: OVERVIEW & DEADLINES ==================== -->
     <section data-panel="overview" class="space-y-4">
-      <!-- Quick KPI Cards -->
+      <!-- Entry & Emergency KPI -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 searchable">
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
           <div class="text-xs text-[var(--muted-foreground)]">英國 UK ETA</div>
           <div class="text-base font-bold mt-0.5 text-[var(--warning)]">£20／人</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">官方 App・預 3 工作天</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">官方 App · 預 3 工作天</div>
         </div>
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
           <div class="text-xs text-[var(--muted-foreground)]">大馬 MDAC</div>
-          <div class="text-base font-bold mt-0.5">1月7日或後</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">抵吉隆坡前 3 日內填</div>
+          <div class="text-base font-bold mt-0.5">1月7日後填</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">入境前 3 日內網上申報</div>
         </div>
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">神根區入境</div>
+          <div class="text-xs text-[var(--muted-foreground)]">歐盟神根區</div>
           <div class="text-base font-bold mt-0.5 text-[var(--success)]">免 ETIAS</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">EU EES 須打指模影相</div>
         </div>
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">最急取消提醒</div>
-          <div class="text-base font-bold mt-0.5 text-[var(--error)]">12月29日</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">巴黎舊 Agoda（如有）</div>
+          <div class="text-xs text-[var(--muted-foreground)]">緊急電話</div>
+          <div class="text-base font-bold mt-0.5">112 / 999</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">港入境處 +852 1868</div>
         </div>
       </div>
 
-      <!-- Critical Double Booking Alert -->
+      <!-- Critical Actions -->
       <div class="rounded-xl border border-[var(--error)] bg-[var(--card)] p-3.5 space-y-1.5 searchable">
-        <div class="text-sm font-bold text-[var(--error)]">⚠️ 雙重預訂＋必須取消清單（按 Excel 2026-12-27）</div>
-        <ul class="text-xs space-y-1 text-[var(--foreground)] list-disc pl-4">
-          <li><strong>巴黎（1/12–16）：</strong>如仍有舊 Agoda 單，<strong>12月29日前</strong> 取消（保留 Trip `Aparthotel Adagio Paris Montrouge` HK$2,945）。</li>
-          <li><strong>羅馬（1/16–19）：</strong>同時有 <code>trip</code>（HK$2,681，死線 <strong>9/1</strong>）及 <code>agoda</code>（HK$3,425，死線 <strong>10/1</strong>）→ <strong>二留一</strong>（建議留 `The Hive Hotel`）。</li>
-          <li><strong>曼徹斯特第二段（改為 1/24–25 只住 1 晚）：</strong>原 `agoda`（1/23–25，HK$2,191）須於 <strong>1/19 前</strong> 取消，改訂「約克 1/23–24」＋「曼城 1/24–25」。</li>
-          <li><strong>倫敦（1/25–28）：</strong>同時有 <code>agoda</code>（HK$2,310，死線 <strong>9/1</strong>）及 <code>trip</code>（HK$2,974，<strong>Paid</strong>，死線 <strong>24/1</strong>）→ <strong>決定留邊間後取消另一間</strong>。</li>
+        <div class="text-sm font-bold text-[var(--error)]">⚠️ 出發前必須處理（重疊酒店／未鎖定項目）</div>
+        <ul class="text-xs space-y-1 list-disc pl-4">
+          <li><strong>巴黎（1/12–16）：</strong>如仍有舊 Agoda 單，<strong>12月29日前</strong> 取消（保留 Trip `Adagio Paris Montrouge`）。</li>
+          <li><strong>羅馬（1/16–19）：</strong>目前雙重預訂（Trip 死線 <strong>9/1</strong> / Agoda 死線 <strong>10/1</strong>）→ 保留 `The Hive Hotel`，取消另一間。</li>
+          <li><strong>曼徹斯特第二段（1/24–25 只住 1 晚）：</strong>原 Agoda（1/23–25）須於 <strong>1/19 前</strong> 取消，改訂「約克 1/23–24」＋「曼城 1/24–25」。</li>
+          <li><strong>倫敦（1/25–28）：</strong>目前雙重預訂（Agoda 死線 <strong>9/1</strong> / Trip Paid 死線 <strong>24/1</strong>）→ 二留一。</li>
+          <li><strong>未買必搶：</strong>曼聯雙紅會（1/24）、拜仁場（1/20）、羅浮宮（1/14）、鬥獸場（1/17）、梵蒂岡（1/18）、英國及 ÖBB 火車。</li>
         </ul>
       </div>
 
       <!-- Pre-departure Interactive Checklist -->
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5 searchable">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm font-bold">出發前必辦 Checklist（點擊可打勾，自動儲存）</h2>
+          <h2 class="text-sm font-bold">出發前 Checklist（自動儲存剔選）</h2>
           <span id="prep-progress" class="text-xs text-[var(--muted-foreground)] tabular-nums">0 / 0</span>
         </div>
         <div id="prep-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs"></div>
       </div>
 
-      <!-- All Hotel Deadlines Timeline -->
+      <!-- Deadlines Table -->
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5 searchable">
-        <h2 class="text-sm font-bold">全部酒店免費取消／扣款死線（建議提早 1 日處理）</h2>
+        <h2 class="text-sm font-bold">酒店免費取消 / 扣款死線（按日期排序）</h2>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[540px]">
+          <table class="w-full text-xs text-left border-collapse min-w-[520px]">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th class="py-2 pr-3">死線</th>
-                <th class="py-2 pr-3">城市 & 入住</th>
-                <th class="py-2 pr-3">平台 & 金額</th>
-                <th class="py-2">狀態 / 行動</th>
+                <th class="py-2 pr-3">城市 & 日期</th>
+                <th class="py-2 pr-3">平台 / 金額</th>
+                <th class="py-2">行動</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--border)]">
-              <tr><td class="py-2 pr-3 font-semibold text-[var(--error)]">29/12</td><td class="py-2 pr-3">巴黎 (1/12–16)</td><td class="py-2 pr-3">舊 Agoda (USD 398)</td><td class="py-2">確認已取消（改留 Trip Adagio）</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold">5/1</td><td class="py-2 pr-3">吉隆坡 (1/10–11)</td><td class="py-2 pr-3">Trip HK$609</td><td class="py-2">自動扣款（包雙人早餐）</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold">6/1, 13/1</td><td class="py-2 pr-3">曼徹斯特 (1/19–21)</td><td class="py-2 pr-3">Airbnb HK$1,238</td><td class="py-2">首段睇拜仁場</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold text-[var(--warning)]">9/1</td><td class="py-2 pr-3">巴黎 (1/12–16)</td><td class="py-2 pr-3">Trip HK$2,945</td><td class="py-2">Adagio Montrouge 免費取消死線</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold text-[var(--warning)]">9/1</td><td class="py-2 pr-3">羅馬 (1/16–19)</td><td class="py-2 pr-3">Trip HK$2,681</td><td class="py-2">重疊預訂（建議留 The Hive）</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold text-[var(--warning)]">9/1</td><td class="py-2 pr-3">倫敦 (1/25–28)</td><td class="py-2 pr-3">Agoda HK$2,310</td><td class="py-2">重疊預訂（與 Trip Paid 二留一）</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold text-[var(--warning)]">10/1</td><td class="py-2 pr-3">羅馬 (1/16–19)</td><td class="py-2 pr-3">Agoda HK$3,425</td><td class="py-2">建議取消（改留 Trip）</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold">15/1</td><td class="py-2 pr-3">愛丁堡 (1/21–23)</td><td class="py-2 pr-3">Agoda HK$1,673</td><td class="py-2">輕裝背囊入住</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold text-[var(--error)]">19/1</td><td class="py-2 pr-3">曼徹斯特 (原 1/23–25)</td><td class="py-2 pr-3">Agoda HK$2,191</td><td class="py-2">取消並改訂約克 1晚 + 曼城 1/24–25 1晚</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold">22/1</td><td class="py-2 pr-3">布達佩斯 (1/28–30)</td><td class="py-2 pr-3">Trip HK$1,036</td><td class="py-2">Collect Residence（記得取消舊單）</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold">23/1</td><td class="py-2 pr-3">薩爾斯堡 (2/1–3)</td><td class="py-2 pr-3">Agoda HK$1,437</td><td class="py-2">2/2 視天氣去哈爾施塔特</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold">24/1</td><td class="py-2 pr-3">倫敦 (1/25–28)</td><td class="py-2 pr-3">Trip HK$2,974 (Paid)</td><td class="py-2">確認 Luma / 另一張取消</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold">25/1</td><td class="py-2 pr-3">蘇黎世 (2/3–4)</td><td class="py-2 pr-3">Agoda HK$1,135</td><td class="py-2">翌日火車 10 分鐘去機場</td></tr>
-              <tr><td class="py-2 pr-3 font-semibold">27/1</td><td class="py-2 pr-3">維也納 (1/30–2/1)</td><td class="py-2 pr-3">Trip HK$1,407</td><td class="py-2">Citadines Danube Vienna（取消 DoubleTree）</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-[var(--error)]">29/12</td><td class="py-2 pr-3">巴黎 (1/12–16)</td><td class="py-2 pr-3">舊 Agoda (~HK$3,120)</td><td class="py-2">確認已取消</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">5/1</td><td class="py-2 pr-3">吉隆坡 (1/10–11)</td><td class="py-2 pr-3">Trip HK$609</td><td class="py-2">自動扣款</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">6/1, 13/1</td><td class="py-2 pr-3">曼城 (1/19–21)</td><td class="py-2 pr-3">Airbnb HK$1,238</td><td class="py-2">保留（拜仁場）</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-[var(--warning)]">9/1</td><td class="py-2 pr-3">巴黎 (1/12–16)</td><td class="py-2 pr-3">Trip HK$2,945</td><td class="py-2">保留（Adagio Montrouge）</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-[var(--warning)]">9/1</td><td class="py-2 pr-3">羅馬 (1/16–19)</td><td class="py-2 pr-3">Trip HK$2,681</td><td class="py-2">建議留 The Hive</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-[var(--warning)]">9/1</td><td class="py-2 pr-3">倫敦 (1/25–28)</td><td class="py-2 pr-3">Agoda HK$2,310</td><td class="py-2">與 Trip Paid 二留一</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-[var(--warning)]">10/1</td><td class="py-2 pr-3">羅馬 (1/16–19)</td><td class="py-2 pr-3">Agoda HK$3,425</td><td class="py-2">建議取消</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">15/1</td><td class="py-2 pr-3">愛丁堡 (1/21–23)</td><td class="py-2 pr-3">Agoda HK$1,673</td><td class="py-2">保留</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-[var(--error)]">19/1</td><td class="py-2 pr-3">曼城 (原 1/23–25)</td><td class="py-2 pr-3">Agoda HK$2,191</td><td class="py-2">取消並改訂約克 + 曼城 1晚</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">22/1</td><td class="py-2 pr-3">布達佩斯 (1/28–30)</td><td class="py-2 pr-3">Trip HK$1,036</td><td class="py-2">保留 Collect Residence</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">23/1</td><td class="py-2 pr-3">薩爾斯堡 (2/1–3)</td><td class="py-2 pr-3">Agoda HK$1,437</td><td class="py-2">保留</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">24/1</td><td class="py-2 pr-3">倫敦 (1/25–28)</td><td class="py-2 pr-3">Trip HK$2,974 (Paid)</td><td class="py-2">確認 Luma / 取消另一張</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">25/1</td><td class="py-2 pr-3">蘇黎世 (2/3–4)</td><td class="py-2 pr-3">Agoda HK$1,135</td><td class="py-2">保留</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">27/1</td><td class="py-2 pr-3">維也納 (1/30–2/1)</td><td class="py-2 pr-3">Trip HK$1,407</td><td class="py-2">保留 Citadines Danube</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: CITY-BY-CITY ITINERARY ==================== -->
+    <!-- ==================== TAB 2: DAY-BY-DAY CITY GUIDE ==================== -->
     <section data-panel="itinerary" class="hidden space-y-3">
       <div id="city-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap pb-1"></div>
       <div id="city-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- ==================== TAB 3: FOOTBALL & TICKETS ==================== -->
+    <!-- ==================== TAB 3: FOOTBALL, CONCERTS & MUSEUMS ==================== -->
     <section data-panel="tickets" class="hidden space-y-4">
-      <!-- Football Match Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 searchable">
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-[var(--warning)]">目標價監察中</span>
-            <span class="text-xs text-[var(--muted-foreground)]">1月20日（三）20:00</span>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[var(--warning)]">待訂（可格價）</span>
+            <span class="text-[var(--muted-foreground)]">1/20（三）20:00</span>
           </div>
           <h3 class="text-sm font-bold">⚽ 曼聯 vs 拜仁慕尼黑</h3>
-          <p class="text-xs text-[var(--muted-foreground)]">奧脫福・歐聯聯賽階段（Excel 預算 HK$5,600／2張）</p>
+          <p class="text-xs text-[var(--muted-foreground)]">奧脫福 · 歐聯聯賽階段 · 預算 HK$5,600／2張</p>
           <ul class="text-xs space-y-1 list-disc pl-4">
-            <li><strong>12/27 實時價：</strong>SeatPick £120 起（平均 £363–429，掛單 3 萬+ 張）；LFT $161 USD 起（連費約 HK$1,540／張）。</li>
-            <li><strong>策略：</strong>平日夜波供應充裕，<strong>有機會臨場跌少少</strong>；目標 <strong>≤ £150 / HK$1,650</strong> 連費。</li>
-            <li><strong>提醒：</strong>已提供專屬 Prompt，可開新 Chat 每日 10:00 追蹤。</li>
+            <li><strong>目標價：</strong>連費 ≤ <strong>HK$1,650／張</strong>（£150）。</li>
+            <li><strong>行情：</strong>平日夜波掛單 3 萬+ 張，比雙紅會更有機會臨近回落（參考：SeatPick £120 起、LFT $161 USD 起未計費）。</li>
+            <li><strong>交通：</strong>Metrolink 輕鐵往 <code>Old Trafford</code>，開波前 1 小時到。</li>
           </ul>
         </div>
 
         <div class="rounded-xl border border-[var(--primary)] bg-[var(--card)] p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-[var(--error)]">建議鎖定連位</span>
-            <span class="text-xs text-[var(--muted-foreground)]">1月24日（日）16:30</span>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[var(--error)]">建議及早鎖定</span>
+            <span class="text-[var(--muted-foreground)]">1/24（日）16:30</span>
           </div>
           <h3 class="text-sm font-bold">⚽ 曼聯 vs 利物浦（雙紅會）</h3>
-          <p class="text-xs text-[var(--muted-foreground)]">奧脫福・英超（Excel 預算 HK$9,000／2張）</p>
+          <p class="text-xs text-[var(--muted-foreground)]">奧脫福 · 英超 · 預算 HK$9,000／2張</p>
           <ul class="text-xs space-y-1 list-disc pl-4">
-            <li><strong>12/27 市場價：</strong>LFT $215 USD 起（連費 ~HK$2,055）；1BoxOffice £198 起；SeatPick 平均 £657。</li>
-            <li><strong>淘寶參考（Short Side Upper）：</strong>¥3,200 經 AlipayHK 實付 <strong>HK$3,822.01（約 HK$1,911／張）</strong>，已屬低位！</li>
-            <li><strong>策略：</strong>宿敵大戰臨近極少大跌，確認賣家保證 <strong>Adult + 連位 + NFC + 退款</strong> 即可買。</li>
+            <li><strong>行情參考：</strong>二手平台連費普遍 <strong>HK$2,000–2,600+／張</strong>；宿敵大戰臨場極少大跌，連位飛越近越貴。</li>
+            <li><strong>入手準則：</strong>見 <strong>HK$1,800–2,000／張全包</strong>、確認有退費保障即可鎖定。</li>
+            <li><strong>衣著禁忌：</strong>主隊區嚴禁穿利物浦顏色或慶祝客隊入球。</li>
           </ul>
         </div>
 
         <div class="rounded-xl border border-[var(--success)] bg-[var(--card)] p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-[var(--success)]">✅ 已付款</span>
-            <span class="text-xs text-[var(--muted-foreground)]">1月27日（三）20:00</span>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[var(--success)]">✅ 已付款</span>
+            <span class="text-[var(--muted-foreground)]">1/27（三）20:00</span>
           </div>
           <h3 class="text-sm font-bold">⚽ 薩克達 vs 皇家馬德里</h3>
-          <p class="text-xs text-[var(--muted-foreground)]">倫敦史丹福橋（Stamford Bridge）</p>
+          <p class="text-xs text-[var(--muted-foreground)]">倫敦史丹福橋 · 實付 HK$1,321（£129.50）</p>
           <ul class="text-xs space-y-1 list-disc pl-4">
-            <li><strong>實付金額：</strong>£129.50（Excel 記 HK$1,321／2張，大幅低於預算 HK$2,000）。</li>
-            <li><strong>交通：</strong>由 Hammersmith 酒店搭地鐵去 Fulham Broadway 極近。</li>
+            <li><strong>交通：</strong>District Line 到 <code>Fulham Broadway</code>（由 Hammersmith 出發約 15–20 分鐘）。</li>
+            <li><strong>提醒：</strong>提前將電子飛加入 Wallet，場外網絡擠塞。</li>
           </ul>
         </div>
       </div>
 
-      <!-- Crucial Resale Rules -->
+      <!-- Matchday Playbook -->
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2 searchable">
-        <h2 class="text-sm font-bold">二手波飛防伏必記（U21 / Row MUFC / NFC）</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div class="space-y-1">
-            <div class="font-semibold">1. 2005年5月出世算唔算 Under 21？</div>
-            <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--error)]">唔算！</strong>曼聯官方 U21 只限 <strong>18–20 歲</strong>；2005 年 5 月出世喺 2026 年 5 月已經滿 21 歲。買 <code>Adult + U21</code> 過閘機有機會亮燈查 ID 被拒入場，<strong>務必買 2 張 Adult</strong>。</p>
-          </div>
-          <div class="space-y-1">
-            <div class="font-semibold">2. StubHub 寫 <code>Row MUFC</code> 係咩意思？</div>
-            <p class="text-[var(--muted-foreground)]">球場無一排叫 MUFC，代表 <strong>主隊區（曼聯區，禁著利物浦波衫）</strong>，同時賣家刻意隱藏真實排數防止被球會查封季票。留意結帳前記得開啟 <code>Show prices with estimated fees</code>（加約 20–30%）。</p>
-          </div>
-          <div class="space-y-1">
-            <div class="font-semibold">3. 取票方式及安檢</div>
-            <p class="text-[var(--muted-foreground)]"><strong>只接受 Apple / Google Wallet NFC 電子飛</strong>，唔收截圖；進場前提前下載好（場外網絡極塞）。必帶<strong>實體護照正本</strong>、唔帶大背囊（用 A4 以下細袋）、禁長遮及自拍棍。</p>
-          </div>
-          <div class="space-y-1">
-            <div class="font-semibold">4. 其他已買 / 待買娛樂飛</div>
-            <p class="text-[var(--muted-foreground)]"><strong>巴黎迪士尼（1/13）：</strong>已付 HK$1,328。<br/><strong>KL BIGBANG 演唱會（1/10）：</strong>已填 HK$3,438（記得更新狀態為「已付」）。</p>
-          </div>
+        <h2 class="text-sm font-bold">睇波入場 & 二手飛標準規則</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-lg bg-[var(--content)] p-2.5"><strong>飛種必選：</strong>必須買 <strong>2 張 <code>Adult</code> 成人飛</strong>。曼聯 U21 優惠只限 18–20 歲，過閘機亮燈查 ID 不符會被拒入場。</div>
+          <div class="rounded-lg bg-[var(--content)] p-2.5"><strong>取票格式：</strong>只接受 <strong>Apple / Google Wallet NFC</strong> 電子飛，唔收截圖；「Row MUFC」等字眼只係賣家隱藏季票排數。</div>
+          <div class="rounded-lg bg-[var(--content)] p-2.5"><strong>隨身限制：</strong>禁大背囊（只帶 A4 以下細袋）、禁長遮、禁專業相機及自拍棍；落雨著防水連帽外套。</div>
+          <div class="rounded-lg bg-[var(--content)] p-2.5"><strong>必帶物品：</strong><strong>實體護照正本</strong>（入場／賭場必查）、滿電手機＋輕便外置充電器。</div>
         </div>
       </div>
 
-      <!-- Museums & Student Discounts -->
+      <!-- Museums & Entertainment -->
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5 searchable">
-        <h2 class="text-sm font-bold">歐洲景點門票、休館日 & 學生優惠（需帶實體學生證／ISIC + 護照）</h2>
+        <h2 class="text-sm font-bold">娛樂 & 景點門票（含休館日及學生優惠）</h2>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[540px]">
+          <table class="w-full text-xs text-left border-collapse min-w-[560px]">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th class="py-2 pr-3">日期 & 城市</th>
-                <th class="py-2 pr-3">景點項目</th>
-                <th class="py-2 pr-3">預算 (2人)</th>
-                <th class="py-2">休館陷阱 / 學生貼士</th>
+                <th class="py-2 pr-3">項目</th>
+                <th class="py-2 pr-3">狀態 / 預算(2人)</th>
+                <th class="py-2">休館陷阱 & 訂票/學生貼士</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--border)]">
-              <tr><td class="py-2 pr-3">1/14 巴黎</td><td class="py-2 pr-3">羅浮宮</td><td class="py-2 pr-3">HK$540</td><td class="py-2"><strong>逢週二休館（避開 1/12）</strong>；非歐盟無學生優惠（€32/人）</td></tr>
-              <tr><td class="py-2 pr-3">1/15 巴黎</td><td class="py-2 pr-3">凱旋門 + 奧賽／聖徒禮拜堂</td><td class="py-2 pr-3">HK$640</td><td class="py-2">入夠 4 館可考慮 €85 Paris Museum Pass</td></tr>
-              <tr><td class="py-2 pr-3">1/17 羅馬</td><td class="py-2 pr-3">羅馬鬥獸場 + 古羅馬廣場</td><td class="py-2 pr-3">HK$310</td><td class="py-2">官網 <code>ticketing.colosseo.it</code> 搶飛；非歐盟無學生優惠</td></tr>
-              <tr><td class="py-2 pr-3">1/18 羅馬</td><td class="py-2 pr-3">梵蒂岡博物館 + 西斯汀教堂</td><td class="py-2 pr-3">HK$260</td><td class="py-2"><strong>逢週日休館（必排星期一 1/18）</strong>；25歲以下學生 €10+€5</td></tr>
-              <tr><td class="py-2 pr-3">1/22 愛丁堡</td><td class="py-2 pr-3">愛丁堡城堡</td><td class="py-2 pr-3">HK$360</td><td class="py-2">學生票約 £17.5／人，日照短建議早上入</td></tr>
-              <tr><td class="py-2 pr-3">1/28 布達佩斯</td><td class="py-2 pr-3">多瑙河夜遊船 + 塞切尼溫泉</td><td class="py-2 pr-3">HK$900</td><td class="py-2">溫泉帶泳衣及拖鞋</td></tr>
-              <tr><td class="py-2 pr-3">1/29 布達佩斯</td><td class="py-2 pr-3">匈牙利國會大廈</td><td class="py-2 pr-3">HK$320</td><td class="py-2">6–24 歲學生半價（7,000 HUF，需 ISIC）</td></tr>
-              <tr><td class="py-2 pr-3">1/30–31 維也納</td><td class="py-2 pr-3">美泉宮 + 美景宮 / 歌劇院</td><td class="py-2 pr-3">HK$1,100</td><td class="py-2">美泉宮學生 €31.5（需 ISIC）；歌劇院企位 €10–18</td></tr>
-              <tr><td class="py-2 pr-3">2/1 薩爾斯堡</td><td class="py-2 pr-3">Salzburg Card 24h</td><td class="py-2 pr-3">HK$590</td><td class="py-2">冬季 €35／人，包城堡、莫札特故居、纜車及巴士</td></tr>
+              <tr><td class="py-2 pr-3">1/10 吉隆坡</td><td class="py-2 pr-3">BIGBANG 演唱會</td><td class="py-2 pr-3 text-[var(--success)]">已訂 HK$3,438</td><td class="py-2">Bukit Jalil 19:00；留意回程 LRT 尾班車</td></tr>
+              <tr><td class="py-2 pr-3">1/13 巴黎</td><td class="py-2 pr-3">巴黎迪士尼</td><td class="py-2 pr-3 text-[var(--success)]">✅ 已付 HK$1,328</td><td class="py-2">RER A 直達 <code>Marne-la-Vallée</code>；早入園</td></tr>
+              <tr><td class="py-2 pr-3">1/14 巴黎</td><td class="py-2 pr-3">羅浮宮</td><td class="py-2 pr-3">待訂 HK$540</td><td class="py-2"><strong>逢週二休館（避 1/12）</strong>；非歐盟無學生優惠</td></tr>
+              <tr><td class="py-2 pr-3">1/15 巴黎</td><td class="py-2 pr-3">凱旋門 + 奧賽／聖徒禮拜堂</td><td class="py-2 pr-3">待訂 HK$640</td><td class="py-2">入夠 4 館可買 Paris Museum Pass（約 HK$710）</td></tr>
+              <tr><td class="py-2 pr-3">1/17 羅馬</td><td class="py-2 pr-3">鬥獸場 + 古羅馬廣場</td><td class="py-2 pr-3">待訂 HK$310</td><td class="py-2">官網 <code>ticketing.colosseo.it</code> 預約</td></tr>
+              <tr><td class="py-2 pr-3">1/18 羅馬</td><td class="py-2 pr-3">梵蒂岡博物館 + 西斯汀</td><td class="py-2 pr-3">待訂 HK$260</td><td class="py-2"><strong>逢週日休館（必排週一）</strong>；25歲下學生優惠（帶 ISIC+護照）</td></tr>
+              <tr><td class="py-2 pr-3">1/22 愛丁堡</td><td class="py-2 pr-3">愛丁堡城堡</td><td class="py-2 pr-3">待訂 HK$360</td><td class="py-2">有學生價（~HK$175/人）；1 月 16:00 天黑宜朝早入</td></tr>
+              <tr><td class="py-2 pr-3">1/28 布達佩斯</td><td class="py-2 pr-3">多瑙河夜遊船 + 塞切尼溫泉</td><td class="py-2 pr-3">待訂 HK$900</td><td class="py-2">溫泉必帶泳衣及拖鞋</td></tr>
+              <tr><td class="py-2 pr-3">1/29 布達佩斯</td><td class="py-2 pr-3">匈牙利國會大廈</td><td class="py-2 pr-3">待訂 HK$320</td><td class="py-2">6–24 歲憑 ISIC 享半價（~HK$160/人）</td></tr>
+              <tr><td class="py-2 pr-3">1/30–31 維也納</td><td class="py-2 pr-3">美泉宮 + 美景宮 / 歌劇院</td><td class="py-2 pr-3">待訂 HK$1,100</td><td class="py-2">美泉宮學生憑 ISIC 有折；歌劇院企位 HK$85–150</td></tr>
+              <tr><td class="py-2 pr-3">2/1 薩爾斯堡</td><td class="py-2 pr-3">Salzburg Card 24h</td><td class="py-2 pr-3">待訂 HK$590</td><td class="py-2">包要塞、莫札特故居、雪山纜車及市內巴士</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: CARDS, ALIPAY & CASH ==================== -->
-    <section data-panel="money" class="hidden space-y-4">
-      <!-- Card Strategy -->
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5 searchable">
-        <h2 class="text-sm font-bold">信用卡＋加密卡分工策略（歐洲＋淘寶）</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[580px]">
-            <thead>
-              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                <th class="py-2 pr-3">卡種</th>
-                <th class="py-2 pr-3">外幣手續費</th>
-                <th class="py-2 pr-3">回贈 / 上限</th>
-                <th class="py-2">最佳使用場景</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--border)]">
-              <tr>
-                <td class="py-2 pr-3 font-semibold">SCB Smart Card</td>
-                <td class="py-2 pr-3 text-[var(--success)]">0%</td>
-                <td class="py-2 pr-3">1.2% 港幣現金（2026年起月簽滿 HK$4,000 先有）</td>
-                <td class="py-2"><strong>歐洲大額主力、酒店按金、倫敦地鐵拍卡 (TfL)</strong>、Alipay CN 備用</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">Ether.fi Cash Card (Core)</td>
-                <td class="py-2 pr-3">EURC 0% / 其他 ~0.5–1%</td>
-                <td class="py-2 pr-3">3% <code>ETHFI</code>（EUR/CHF 首 US$800；其他首 US$2,000）</td>
-                <td class="py-2"><strong>歐元區日常小額</strong>（入定 EURC；<strong>2027/1/8起</strong>用 USDC 會跟卡組織匯率）</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">AEON WAKUWAKU</td>
-                <td class="py-2 pr-3">1.95%（港幣 0%）</td>
-                <td class="py-2 pr-3">網購/日本 6%（月上限 HK$3,571 / $200 WAKU COIN）</td>
-                <td class="py-2"><strong>長遠淘寶（經 AlipayHK 扣 1.5% 淨賺 4.5%）</strong>、日本旅行；<strong>唔好用喺歐洲實體拍卡</strong></td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">WeWa 銀聯鑽石卡</td>
-                <td class="py-2 pr-3">1%</td>
-                <td class="py-2 pr-3">海外實體高達 4%（非實體多數 0.4%）</td>
-                <td class="py-2"><strong>唔建議用於 Alipay CN／淘寶</strong>（FX 1% + 平台費不化算）</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">HSBC World Debit</td>
-                <td class="py-2 pr-3">預兌外幣 0%</td>
-                <td class="py-2 pr-3">—</td>
-                <td class="py-2"><strong>當地 ATM 撳現金後備卡</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="rounded-lg bg-[var(--content)] p-2.5 text-xs text-[var(--muted-foreground)]">
-          <strong class="text-[var(--foreground)]">防伏提醒（DCC 陷阱）：</strong> 歐洲刷卡機或網站問你用 <strong>HKD</strong> 定 <strong>當地貨幣（EUR/GBP/CHF）</strong> 結算時，<strong>一律揀當地貨幣！</strong>揀 HKD 會貴 3%–5%。
-        </div>
-      </div>
-
-      <!-- Taobao & Alipay Breakdown -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 searchable">
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
-          <h3 class="text-sm font-bold">淘寶 / AlipayHK 最抵付款次序</h3>
-          <ul class="text-xs space-y-1.5 list-disc pl-4">
-            <li><strong>WeChat Pay HK（0%）：</strong>最慳（如有該選項）。</li>
-            <li><strong>AlipayHK + AEON WAKUWAKU（淨賺 4.5%）：</strong>批卡後首選（留意月封頂 HK$3,571）。</li>
-            <li><strong>AlipayHK + 即減優惠卡：</strong>你實測截圖中 <code>SCB **** 5562</code> 或 <code>**** 1698</code> 有<strong>即減 HK$20</strong>，優於 PayMe（$15 券）及 FPS（1%）。</li>
-            <li><strong>避免直碌信用卡／Alipay CN（>¥200 收 3%）。</strong></li>
-          </ul>
-        </div>
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
-          <h3 class="text-sm font-bold">實測驗算：淘寶 ¥3,200 經 AlipayHK</h3>
-          <div class="text-xs space-y-1 tabular-nums">
-            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">市場中間價 (1.1732)</span><span>HK$3,754.24</span></div>
-            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">AlipayHK 折算 (1.1853, +1.03%)</span><span>HK$3,792.96</span></div>
-            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">支付手續費 (1.29%)</span><span>+HK$49.05</span></div>
-            <div class="flex justify-between"><span class="text-[var(--success)]">支付優惠（即時扣減）</span><span class="text-[var(--success)]">−HK$20.00</span></div>
-            <div class="flex justify-between border-t border-[var(--border)] pt-1 font-bold"><span>最終實付（平均 HK$1,911／張）</span><span>HK$3,822.01</span></div>
-          </div>
-          <p class="text-xs text-[var(--muted-foreground)]">合共只比純市場價貴 <strong>1.81%（HK$67.77）</strong>，屬非常正常抵價；而且匯率由 AlipayHK 決定，唔關信用卡事。</p>
-        </div>
-      </div>
-
-      <!-- Cash Preparation & Tax Refund -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 searchable">
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
-          <h3 class="text-sm font-bold">建議準備現金（歐洲極普及拍卡）</h3>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="rounded-lg bg-[var(--content)] p-2"><strong>歐元 EUR</strong><div class="text-[var(--primary)] font-bold">€200–250</div><span class="text-[var(--muted-foreground)]">找換店約 8.355；付城市稅/廁所/小店</span></div>
-            <div class="rounded-lg bg-[var(--content)] p-2"><strong>英鎊 GBP</strong><div class="text-[var(--primary)] font-bold">£30–50</div><span class="text-[var(--muted-foreground)]">英國幾乎全無現金，純備用</span></div>
-            <div class="rounded-lg bg-[var(--content)] p-2"><strong>馬幣 MYR</strong><div class="text-[var(--primary)] font-bold">RM 150–250</div><span class="text-[var(--muted-foreground)]">夜市/小店（酒店按金可碌卡）</span></div>
-            <div class="rounded-lg bg-[var(--content)] p-2"><strong>HUF / CHF</strong><div class="text-[var(--success)] font-bold">0 元</div><span class="text-[var(--muted-foreground)]">全程拍卡即可，無須兌換</span></div>
-          </div>
-        </div>
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
-          <h3 class="text-sm font-bold">退稅攻略（歐盟 vs 英國 vs 瑞士）</h3>
-          <ul class="text-xs space-y-1.5 list-disc pl-4">
-            <li><strong>法國巴黎（歐盟）：</strong>單店當日滿 €100.01，退約 <strong>10–12%</strong>。</li>
-            <li><strong>意大利羅馬（歐盟）：</strong>滿 €70，退約 <strong>11–14%</strong>。</li>
-            <li><strong>英國（曼城/愛丁堡/倫敦）：</strong><strong class="text-[var(--error)]">無遊客退稅！</strong></li>
-            <li><strong>瑞士蘇黎世（非歐盟）：</strong>歐盟退稅單須於<strong>離開最後一個歐盟國（奧地利薩爾斯堡／火車邊境）</strong>蓋章，唔好帶到蘇黎世機場先問。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 5: HOTELS, TRAINS & LUGGAGE ==================== -->
+    <!-- ==================== TAB 4: STAYS, FLIGHTS & TRAINS ==================== -->
     <section data-panel="stays" class="hidden space-y-4">
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5 searchable">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-bold">最新住宿一覽（已套用約克 1 晚＋曼城 1 晚方案）</h2>
-          <span class="text-xs text-[var(--muted-foreground)]">對應 <code>Europe_Updated_20261227.xlsx</code></span>
-        </div>
+        <h2 class="text-sm font-bold">全行程住宿總表（已套用約克 1 晚＋曼城 1 晚）</h2>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left border-collapse min-w-[600px]">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                <th class="py-2 pr-3">日期 (晚數)</th>
+                <th class="py-2 pr-3">日期 (晚)</th>
                 <th class="py-2 pr-3">城市</th>
-                <th class="py-2 pr-3">酒店 / 平台</th>
-                <th class="py-2 pr-3">金額 (HKD)</th>
-                <th class="py-2">備註 / 死線</th>
+                <th class="py-2 pr-3">住宿名稱 / 平台</th>
+                <th class="py-2 pr-3">金額 (HK$)</th>
+                <th class="py-2">重點備註 / 現場稅</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--border)]">
-              <tr><td class="py-2 pr-3">1/10–11 (1n)</td><td class="py-2 pr-3">吉隆坡</td><td class="py-2 pr-3">Santa Grand Signature KL (Trip)</td><td class="py-2 pr-3">609</td><td class="py-2">扣數 5/1；現場 RM10 稅 + RM200 按金</td></tr>
-              <tr><td class="py-2 pr-3">1/12–16 (4n)</td><td class="py-2 pr-3">巴黎</td><td class="py-2 pr-3">Adagio Paris Montrouge (Trip)</td><td class="py-2 pr-3">2,945</td><td class="py-2">死線 9/1；25㎡ 連廚房（記得取消舊 Agoda）</td></tr>
-              <tr><td class="py-2 pr-3">1/16–19 (3n)</td><td class="py-2 pr-3">羅馬</td><td class="py-2 pr-3">The Hive Hotel (Trip) / 舊 Agoda</td><td class="py-2 pr-3">2,681 / <span class="line-through text-[var(--muted-foreground)]">3,425</span></td><td class="py-2 text-[var(--warning)]">雙重預訂！死線 9/1 & 10/1</td></tr>
-              <tr><td class="py-2 pr-3">1/19–21 (2n)</td><td class="py-2 pr-3">曼徹斯特</td><td class="py-2 pr-3">Airbnb</td><td class="py-2 pr-3">1,238</td><td class="py-2">拜仁場；死線 Jan 6 / Jan 13</td></tr>
-              <tr><td class="py-2 pr-3">1/21–23 (2n)</td><td class="py-2 pr-3">愛丁堡</td><td class="py-2 pr-3">Agoda</td><td class="py-2 pr-3">1,673</td><td class="py-2">輕裝背囊入住；死線 15/1</td></tr>
-              <tr class="bg-[var(--content)]"><td class="py-2 pr-3 font-semibold">1/23–24 (1n)</td><td class="py-2 pr-3 font-semibold">約克</td><td class="py-2 pr-3 text-[var(--warning)]">待訂（新加入）</td><td class="py-2 pr-3">預算 1,000</td><td class="py-2">取代曼城最貴週六晚；悠閒遊古城</td></tr>
-              <tr class="bg-[var(--content)]"><td class="py-2 pr-3 font-semibold">1/24–25 (1n)</td><td class="py-2 pr-3 font-semibold">曼徹斯特</td><td class="py-2 pr-3 text-[var(--warning)]">待訂（取消原 2 晚 Agoda）</td><td class="py-2 pr-3">預算 1,200</td><td class="py-2 text-[var(--error)]">原 1/23–25 HK$2,191 須於 19/1 前取消</td></tr>
-              <tr><td class="py-2 pr-3">1/25–28 (3n)</td><td class="py-2 pr-3">倫敦</td><td class="py-2 pr-3">Trip (Paid) / Agoda</td><td class="py-2 pr-3">2,974 / 2,310</td><td class="py-2 text-[var(--warning)]">雙重預訂！死線 9/1 & 24/1</td></tr>
-              <tr><td class="py-2 pr-3">1/28–30 (2n)</td><td class="py-2 pr-3">布達佩斯</td><td class="py-2 pr-3">Collect Residence (Trip)</td><td class="py-2 pr-3">1,036</td><td class="py-2">死線 22/1；地下免費洗衣房</td></tr>
-              <tr><td class="py-2 pr-3">1/30–2/1 (2n)</td><td class="py-2 pr-3">維也納</td><td class="py-2 pr-3">Citadines Danube (Trip)</td><td class="py-2 pr-3">1,407</td><td class="py-2">死線 27/1；U1 Kagran 站 1–2 分鐘</td></tr>
-              <tr><td class="py-2 pr-3">2/1–3 (2n)</td><td class="py-2 pr-3">薩爾斯堡</td><td class="py-2 pr-3">Agoda</td><td class="py-2 pr-3">1,437</td><td class="py-2">死線 23/1</td></tr>
-              <tr><td class="py-2 pr-3">2/3–4 (1n)</td><td class="py-2 pr-3">蘇黎世</td><td class="py-2 pr-3">Agoda</td><td class="py-2 pr-3">1,135</td><td class="py-2">死線 25/1</td></tr>
+              <tr><td class="py-2 pr-3">1/10–11 (1n)</td><td class="py-2 pr-3">吉隆坡</td><td class="py-2 pr-3">Santa Grand Signature KL (Trip)</td><td class="py-2 pr-3">609</td><td class="py-2">包雙早餐；現場 RM10 稅 + RM200 可退按金</td></tr>
+              <tr><td class="py-2 pr-3">1/12–16 (4n)</td><td class="py-2 pr-3">巴黎</td><td class="py-2 pr-3">Adagio Paris Montrouge (Trip)</td><td class="py-2 pr-3">2,945</td><td class="py-2">連稅；25㎡ 連全套廚房；4 號線 8–10 分鐘</td></tr>
+              <tr><td class="py-2 pr-3">1/16–19 (3n)</td><td class="py-2 pr-3">羅馬</td><td class="py-2 pr-3">The Hive Hotel (Trip) <span class="text-[var(--error)]">／待取消 Agoda</span></td><td class="py-2 pr-3">2,681</td><td class="py-2">現場 €45 城市稅；前台至 00:00（死線 9/1 & 10/1）</td></tr>
+              <tr><td class="py-2 pr-3">1/19–21 (2n)</td><td class="py-2 pr-3">曼徹斯特</td><td class="py-2 pr-3">Airbnb</td><td class="py-2 pr-3">1,238</td><td class="py-2">近市中心（1/20 拜仁場）</td></tr>
+              <tr><td class="py-2 pr-3">1/21–23 (2n)</td><td class="py-2 pr-3">愛丁堡</td><td class="py-2 pr-3">Agoda</td><td class="py-2 pr-3">1,673</td><td class="py-2">輕裝背囊入住（大喼寄存曼城）</td></tr>
+              <tr class="bg-[var(--content)]"><td class="py-2 pr-3 font-semibold">1/23–24 (1n)</td><td class="py-2 pr-3 font-semibold">約克</td><td class="py-2 pr-3 text-[var(--warning)]">待訂（新增）</td><td class="py-2 pr-3">預算 1,000</td><td class="py-2">取代曼城週六晚，悠閒遊古城</td></tr>
+              <tr class="bg-[var(--content)]"><td class="py-2 pr-3 font-semibold">1/24–25 (1n)</td><td class="py-2 pr-3 font-semibold">曼徹斯特</td><td class="py-2 pr-3 text-[var(--warning)]">待訂（取消原 2 晚 Agoda）</td><td class="py-2 pr-3">預算 1,200</td><td class="py-2">1/24 雙紅會（原單 19/1 前取消）</td></tr>
+              <tr><td class="py-2 pr-3">1/25–28 (3n)</td><td class="py-2 pr-3">倫敦</td><td class="py-2 pr-3">Trip (Paid) / Agoda</td><td class="py-2 pr-3">2,974 / 2,310</td><td class="py-2">Luma Hammersmith 近 4 條地鐵線（二留一）</td></tr>
+              <tr><td class="py-2 pr-3">1/28–30 (2n)</td><td class="py-2 pr-3">布達佩斯</td><td class="py-2 pr-3">Collect Residence (Trip)</td><td class="py-2 pr-3">1,036</td><td class="py-2">安全第 VI 區 + <strong>地下免費洗衣房</strong>（中段洗衫！）</td></tr>
+              <tr><td class="py-2 pr-3">1/30–2/1 (2n)</td><td class="py-2 pr-3">維也納</td><td class="py-2 pr-3">Citadines Danube (Trip)</td><td class="py-2 pr-3">1,407</td><td class="py-2">U1 Kagran 站 1–2 分鐘，11 分鐘直達市中心</td></tr>
+              <tr><td class="py-2 pr-3">2/1–3 (2n)</td><td class="py-2 pr-3">薩爾斯堡</td><td class="py-2 pr-3">Agoda</td><td class="py-2 pr-3">1,437</td><td class="py-2">2/2 視天氣彈性去哈爾施塔特</td></tr>
+              <tr><td class="py-2 pr-3">2/3–4 (1n)</td><td class="py-2 pr-3">蘇黎世</td><td class="py-2 pr-3">Agoda</td><td class="py-2 pr-3">1,135</td><td class="py-2">翌日火車 10 分鐘去機場</td></tr>
             </tbody>
           </table>
         </div>
-      </div>
-
-      <!-- Luggage Storage Email Copy Box -->
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2 searchable">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold">曼徹斯特 1/24–25 酒店寄放行李英文範本</h3>
-          <button id="copy-luggage-btn" class="rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] px-3 py-1 text-xs font-medium hover:opacity-90 transition">
-            複製訊息
-          </button>
-        </div>
-        <pre id="luggage-template" class="rounded-lg bg-[var(--content)] p-3 text-xs whitespace-pre-wrap break-words font-sans text-[var(--foreground)]">Subject: Luggage Storage Request Before Check-in (Booking Ref: [你的訂單編號])
-
-Hello [酒店名稱] Team,
-
-We have a reservation checking in on Sunday, 24 January 2027, and checking out on Monday, 25 January 2027 under the name [你的英文全名].
-
-Before our check-in, we will be travelling to Edinburgh and York for a few days with light bags only. Would it be possible to drop off and store [2 large suitcases] at your hotel from Thursday, 21 January (around [預計到達時間，例如 10:00 AM]) until our check-in on Sunday, 24 January?
-
-Please let us know if this is possible and whether there is any fee for multi-night storage.
-
-Thank you very much for your help!
-
-Best regards,
-[你的英文全名]
-Booking Reference: [你的訂單編號]</pre>
-        <p class="text-xs text-[var(--muted-foreground)]">如果酒店唔收跨 3 晚行李，直接用 <strong>Bounce</strong> App 預約 Piccadilly 附近寄存（已於 Excel 預算 HK$300／三日 1/21–24）。</p>
       </div>
 
       <!-- Flights & Trains -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 searchable">
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
-          <h3 class="text-sm font-bold">主要航班（2 件寄艙行李）</h3>
+          <h3 class="text-sm font-bold">航班重點（2 件寄艙行李）</h3>
           <ul class="text-xs space-y-1.5 list-disc pl-4">
-            <li><strong>1/12 去程：</strong>Qatar Option A `KUL 02:00 → DOH 04:45 → 08:10 → CDG 13:15`（Excel 記 HK$5,116／2人）。</li>
+            <li><strong>1/12 去程：</strong>Qatar `KUL 02:00 → DOH 04:45 → 08:10 → CDG 13:15`（約 HK$5,116）。</li>
             <li><strong>1/16：</strong>巴黎 ORY/CDG → 羅馬 FCO（避開 Beauvais BVA；預計 ~16:00）。</li>
-            <li><strong>1/19：</strong>羅馬 → 曼徹斯特（easyJet 等，包 2×20kg 行李）。</li>
-            <li><strong>1/28：</strong>倫敦 → 布達佩斯（優先 Gatwick LGW）。</li>
-            <li><strong>2/4–5 回程：</strong>ZRH → HKG（Excel 記 HK$6,646／2人，可對比 Qatar / Etihad Comfort 包 2×30kg＋連位）。</li>
+            <li><strong>1/19：</strong>羅馬 → 曼徹斯特 MAN（easyJet 等，記得加購 2×20kg）。</li>
+            <li><strong>1/28：</strong>倫敦 → 布達佩斯 BUD（優先揀 Gatwick LGW）。</li>
+            <li><strong>2/4–5 回程：</strong>ZRH → HKG（約 HK$6,646；Qatar / Etihad Comfort 包 2×30kg＋連位）。</li>
           </ul>
         </div>
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
-          <h3 class="text-sm font-bold">英國＋中歐火車重點</h3>
+          <h3 class="text-sm font-bold">英國 & 中歐火車攻略</h3>
           <ul class="text-xs space-y-1.5 list-disc pl-4">
-            <li><strong>UK Two Together Railcard（£35）：</strong>2 人共用享 67 折（09:30 後班次適用）。</li>
-            <li><strong>英國 4 程（Trainline）：</strong>1/21 曼城→愛丁堡｜1/23 愛丁堡→約克｜<strong>1/24 約克→曼城（建議 12:00–13:00 前到達，避星期日工程誤點！）</strong>｜1/25 曼城→倫敦。</li>
-            <li><strong>中歐 3 程（ÖBB / MÁV）：</strong>1/30 布達佩斯→維也納｜2/1 維也納→薩爾斯堡｜2/3 薩爾斯堡→蘇黎世（日間阿爾卑斯雪景，揀靠窗位！）。</li>
+            <li><strong>英國必買 Railcard：</strong><code>Two Together Railcard</code>（~HK$350，2 人 09:30 後 67 折）。</li>
+            <li><strong>英國 4 程（Trainline）：</strong>1/21 曼城→愛丁堡｜1/23 愛丁堡→約克｜<strong>1/24 約克→曼城（必買 12:00–13:00 前到，避週日工程！）</strong>｜1/25 曼城→倫敦。</li>
+            <li><strong>中歐 3 程（ÖBB / MÁV）：</strong>1/30 布達佩斯 Keleti → 維也納 Hbf（2h40m）｜2/1 維也納 → 薩爾斯堡（2h30m）｜2/3 薩爾斯堡 → 蘇黎世（5h20m 阿爾卑斯日間景，坐靠窗位）。</li>
+            <li><strong>長途火車防盜：</strong>用鋼絲密碼鎖將大喼鎖喺車廂行李架。</li>
           </ul>
         </div>
+      </div>
+
+      <!-- Luggage Storage Template -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2 searchable">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">曼城 1/24–25 酒店寄放行李英文範本（1/21–24）</h3>
+          <button id="copy-luggage-btn" class="rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] px-3 py-1 text-xs font-medium hover:opacity-90 transition">複製</button>
+        </div>
+        <pre id="luggage-template" class="rounded-lg bg-[var(--content)] p-3 text-xs whitespace-pre-wrap break-words font-sans">Subject: Luggage Storage Request Before Check-in (Booking Ref: [訂單編號])
+
+Hello [酒店名稱] Team,
+
+We have a reservation checking in on Sunday, 24 January 2027, and checking out on Monday, 25 January 2027 under the name [英文全名].
+
+Before our check-in, we will be travelling to Edinburgh and York for a few days with light bags only. Would it be possible to drop off and store [2 large suitcases] at your hotel from Thursday, 21 January (around [預計時間，如 10:00 AM]) until our check-in on Sunday, 24 January?
+
+Please let us know if this is possible and whether there is any fee for multi-night storage.
+
+Thank you very much!
+
+Best regards,
+[英文全名]
+Booking Reference: [訂單編號]</pre>
+        <p class="text-xs text-[var(--muted-foreground)]">若酒店唔收跨 3 晚寄放，即用 <strong>Bounce</strong> App 預約 Piccadilly 車站旁寄存（1/21–24 共 3 日，預算 HK$300）。</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PAYMENTS, FX & TAX REFUND ==================== -->
+    <section data-panel="money" class="hidden space-y-4">
+      <!-- Live Mini Currency Converter -->
+      <div class="rounded-xl border border-[var(--primary)] bg-[var(--card)] p-3.5 space-y-2.5 searchable">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">⚡ 快速匯率換算（離線即用）</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">參考價：EUR 8.36 · GBP 10.01 · CHF 9.0 · HUF 0.0228 · MYR 1.87</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <input id="fx-amt" type="number" step="any" value="100"
+            class="w-28 rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-1.5 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <select id="fx-cur" class="rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-1.5 text-xs">
+            <option value="EUR">EUR 歐元</option>
+            <option value="GBP">GBP 英鎊</option>
+            <option value="CHF">CHF 瑞郎</option>
+            <option value="HUF">HUF 福林</option>
+            <option value="MYR">MYR 馬幣</option>
+            <option value="USD">USD 美元</option>
+          </select>
+          <span class="text-[var(--muted-foreground)]">≈</span>
+          <span id="fx-out" class="text-base font-bold text-[var(--primary)] tabular-nums">HK$836.00</span>
+        </div>
+      </div>
+
+      <!-- Field-Ready Card Cheat Sheet -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5 searchable">
+        <h2 class="text-sm font-bold">當地消費：邊張卡最好用？</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-lg bg-[var(--content)] p-2.5"><strong>🇫🇷🇮🇹🇦🇹 歐元區日常（首 HK$6,200/月）：</strong><strong>Ether.fi</strong>（先入 EURC → 0% FX + 3% ETHFI；<strong>1/8 起</strong>用 USDC 改跟卡組織匯率）。</div>
+          <div class="rounded-lg bg-[var(--content)] p-2.5"><strong>大額 / 爆額後 / 酒店按金 / 倫敦地鐵 TfL：</strong>一律用 <strong>SCB Smart Card</strong>（0% FX + 1.2% 現金回贈；TfL 同卡出入享每日封頂）。</div>
+          <div class="rounded-lg bg-[var(--content)] p-2.5"><strong>🇭🇺🇨🇭 布達佩斯 & 蘇黎世：</strong>全程拍卡 <strong>SCB Smart Card</strong>（HUF / CHF 0 現金）。</div>
+          <div class="rounded-lg bg-[var(--content)] p-2.5"><strong>ATM 緊急提款：</strong><strong>HSBC World Debit</strong>（提前於 App 兌好歐元/英鎊）。</div>
+        </div>
+        <div class="rounded-lg border border-[var(--warning)] p-2.5 text-xs">
+          <strong>⚠️ DCC 陷阱：</strong>歐洲刷卡機問用 <strong>HKD</strong> 定 <strong>當地貨幣</strong> 找數時，<strong>一律揀當地貨幣（EUR/GBP/CHF）</strong>，揀 HKD 會貴 3–5%。
+        </div>
+      </div>
+
+      <!-- Cash + Tax Refund -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 searchable">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
+          <h3 class="text-sm font-bold">現金準備清單</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-lg bg-[var(--content)] p-2"><strong>歐元 EUR</strong><div class="text-[var(--primary)] font-bold">€200–250</div><span class="text-[var(--muted-foreground)]">城市稅、廁所、渡輪、小店</span></div>
+            <div class="rounded-lg bg-[var(--content)] p-2"><strong>英鎊 GBP</strong><div class="text-[var(--primary)] font-bold">£30–50</div><span class="text-[var(--muted-foreground)]">英國極少用現金，備用</span></div>
+            <div class="rounded-lg bg-[var(--content)] p-2"><strong>馬幣 MYR</strong><div class="text-[var(--primary)] font-bold">RM 150–250</div><span class="text-[var(--muted-foreground)]">夜市／小店</span></div>
+            <div class="rounded-lg bg-[var(--content)] p-2"><strong>HUF / CHF</strong><div class="text-[var(--success)] font-bold">0 元</div><span class="text-[var(--muted-foreground)]">無須預先兌換</span></div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
+          <h3 class="text-sm font-bold">退稅操作步驟（重要！）</h3>
+          <ol class="text-xs space-y-1 list-decimal pl-4">
+            <li><strong>巴黎（單店滿 ~HK$840）退 10–12%／羅馬（滿 ~HK$585）退 11–14%：</strong>結帳時帶護照叫店員開 <code>Tax Free</code> 單。</li>
+            <li><strong>英國：</strong>無遊客退稅。</li>
+            <li><strong>蓋章時機（關鍵！）：</strong>因 <strong>瑞士非歐盟</strong>，所有歐盟購物退稅單須於<strong>離開奧地利（薩爾斯堡／入瑞士邊境）</strong>前處理海關蓋章（貨品保持未剪牌備查）。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1.5 searchable">
+        <h3 class="text-sm font-bold">網購 / 淘寶速查（長遠）</h3>
+        <p class="text-xs text-[var(--muted-foreground)]"><strong>WeChat Pay HK（0%）</strong>最慳；其次 <strong>AlipayHK + AEON WAKUWAKU</strong>（6% − 1.5% ＝ <strong>淨賺 4.5%</strong>，月上限 HK$3,571）。<strong>避開直碌信用卡及 Alipay CN（>¥200 收 3%）。</strong></p>
       </div>
     </section>
 
     <!-- ==================== TAB 6: SHOPPING & BRANDS ==================== -->
     <section data-panel="shopping" class="hidden space-y-4">
       <div class="rounded-xl border border-[var(--primary)] bg-[var(--card)] p-3.5 searchable">
-        <div class="text-sm font-bold text-[var(--primary)]">🔥 巴黎冬季大減價 Soldes d'hiver 2027：1月6日 – 2月2日</div>
-        <p class="text-xs text-[var(--muted-foreground)] mt-1">啱啱撞正你 <strong>1月12–16日</strong> 喺巴黎！奢華品、大牌香水（Chanel / Hermès / Diptyque / Acne）一律喺<strong>歐盟區（巴黎／羅馬）買享退稅</strong>。<code>9090</code>（日）及 <code>LOE</code>（韓）歐洲無專櫃，已幫你列齊風格最接近嘅替代。</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 searchable">
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1.5">
-          <h3 class="text-sm font-bold">街頭潮牌／機能（Stüssy / Supreme / 9090 延伸）</h3>
-          <p class="text-xs text-[var(--muted-foreground)]">Palace（倫敦）、Represent（曼城起家重磅衛衣）、Carhartt WIP、Stone Island / C.P. Company、Kith、Patta、Aimé Leon Dore、Arte Antwerp、Wasted Paris、Salomon。</p>
-        </div>
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1.5">
-          <h3 class="text-sm font-bold">極簡時裝／針織（Acne Studios 延伸）</h3>
-          <p class="text-xs text-[var(--muted-foreground)]">Our Legacy、AMI Paris、A.P.C.、Lemaire、Maison Kitsuné、COS / Arket（平替高 CP）、蘇格蘭羊絨 Johnstons of Elgin / Brora。</p>
-        </div>
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1.5">
-          <h3 class="text-sm font-bold">銀飾／眼鏡／配件（Chrome Hearts 延伸）</h3>
-          <p class="text-xs text-[var(--muted-foreground)]"><strong>Gentle Monster（巴黎瑪黑區 2026/10 新開歐陸首間旗艦！）</strong>、The Great Frog（倫敦 Soho 銀飾）、Werkstatt:München、Maison Margiela、Vivienne Westwood、Goyard、Freitag（蘇黎世帆布袋）。</p>
-        </div>
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1.5">
-          <h3 class="text-sm font-bold">沙龍 & 平價香水（Diptyque / LOE / Zara 延伸）</h3>
-          <p class="text-xs text-[var(--muted-foreground)]">Buly 1803（文青刻字包裝極似 LOE）、Ex Nihilo、Matiere Premiere、D'Orsay、Le Labo、Byredo、Santa Maria Novella（羅馬）、Penhaligon's（英國）、Zara（旗艦店齊 Jo Malone 聯乘）。</p>
-        </div>
+        <div class="text-sm font-bold text-[var(--primary)]">🔥 巴黎冬季大減價 Soldes d'hiver：1月6日 – 2月2日</div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">撞正 <strong>1月12–16日</strong> 喺巴黎！服飾鞋履再減 30–50%；奢華品牌、香水一律喺 <strong>巴黎／羅馬買享退稅</strong>。<code>9090</code>（日）及 <code>LOE</code>（韓）歐洲無專櫃。</p>
       </div>
 
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-3 searchable">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-bold">歐洲 vs 香港價格對比（全港幣 HKD）</h2>
-          <span class="text-xs text-[var(--muted-foreground)]">退稅後約 9 折（巴黎/羅馬）；英國無退稅</span>
+          <h2 class="text-sm font-bold">歐洲 vs 香港價格對比（全港幣 HK$）</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">歐盟退稅約 9 折；英國無退稅</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left border-collapse min-w-[580px]">
@@ -480,56 +402,55 @@ Booking Reference: [你的訂單編號]</pre>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--border)]">
-              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">街頭潮牌 / 機能（Stüssy / Supreme / 9090 延伸）</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Stüssy（Tee / 衛衣 / 帽）</td><td class="py-1.5 pr-3">$420–500 / $1,170–1,420 / $380–460</td><td class="py-1.5 pr-3">$450–550 / $1,300–1,600 / $420–500</td><td class="py-1.5 text-[var(--success)]">歐盟退稅平約 10–15%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Supreme（Tee / 衛衣 / Cap）</td><td class="py-1.5 pr-3">$370–450 / $1,320–1,570 / $400–485</td><td class="py-1.5 pr-3">香港無專門店（水貨約貴 30–80%）</td><td class="py-1.5 text-[var(--success)]">必買（巴黎/倫敦原價）</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Palace（Tee / 衛衣 / 外套）</td><td class="py-1.5 pr-3">$400–500 / $1,200–1,500 / $1,500–2,500</td><td class="py-1.5 pr-3">香港無專門店（水貨貴 25–60%）</td><td class="py-1.5 text-[var(--success)]">倫敦必買（無退稅都抵）</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Represent（重磅 Tee / 衛衣 / 長褲）</td><td class="py-1.5 pr-3">$750–1,100 / $1,500–1,950 / $1,200–1,600</td><td class="py-1.5 pr-3">$900–1,250 / $1,750–2,300 / $1,400–1,850</td><td class="py-1.5">英國買款最齊（約平 10–15%）</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Carhartt WIP（工裝褲 / 褸 / 冷帽）</td><td class="py-1.5 pr-3">$840–1,050 / $1,840–2,175 / $210–250</td><td class="py-1.5 pr-3">$999–1,299 / $2,399–2,899 / $299–359</td><td class="py-1.5 text-[var(--success)]">平約 20–30%（減價更抵）</td></tr>
+              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">街頭潮牌 / 機能</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Stüssy（Tee / 衛衣 / 帽）</td><td class="py-1.5 pr-3">$420–500 / $1,170–1,420 / $380–460</td><td class="py-1.5 pr-3">$450–550 / $1,300–1,600 / $420–500</td><td class="py-1.5 text-[var(--success)]">退稅平 10–15%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Supreme（Tee / 衛衣 / Cap）</td><td class="py-1.5 pr-3">$370–450 / $1,320–1,570 / $400–485</td><td class="py-1.5 pr-3">無專門店（水貨貴 30–80%）</td><td class="py-1.5 text-[var(--success)]">巴黎/倫敦原價必買</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Palace（Tee / 衛衣 / 外套）</td><td class="py-1.5 pr-3">$400–500 / $1,200–1,500 / $1,500–2,500</td><td class="py-1.5 pr-3">無專門店（水貨貴 25–60%）</td><td class="py-1.5 text-[var(--success)]">倫敦必買</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Represent（重磅 Tee / 衛衣 / 褲）</td><td class="py-1.5 pr-3">$750–1,100 / $1,500–1,950 / $1,200–1,600</td><td class="py-1.5 pr-3">$900–1,250 / $1,750–2,300 / $1,400–1,850</td><td class="py-1.5">英國買款最齊（平 10–15%）</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Carhartt WIP（工裝褲 / 褸 / 冷帽）</td><td class="py-1.5 pr-3">$840–1,050 / $1,840–2,175 / $210–250</td><td class="py-1.5 pr-3">$999–1,299 / $2,399–2,899 / $299–359</td><td class="py-1.5 text-[var(--success)]">平約 20–30%</td></tr>
               <tr><td class="py-1.5 pr-3 font-medium">Stone Island / C.P.（衛衣 / 褸）</td><td class="py-1.5 pr-3">$2,175–3,180 / $4,600–7,940+</td><td class="py-1.5 pr-3">$2,900–4,200 / $6,000–10,500+</td><td class="py-1.5 text-[var(--success)]">超抵！退稅平 25–35%</td></tr>
               <tr><td class="py-1.5 pr-3 font-medium">Salomon（XT-6 / ACS Pro）</td><td class="py-1.5 pr-3">$1,505–1,670</td><td class="py-1.5 pr-3">$1,690–1,890</td><td class="py-1.5 text-[var(--success)]">巴黎減價/退稅平 15–25%</td></tr>
 
-              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">極簡時裝 / 針織（Acne Studios 延伸）</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Acne Studios（Mohair 頸巾）</td><td class="py-1.5 pr-3">$1,920–2,340（退稅後 ~$1,710–2,080）</td><td class="py-1.5 pr-3">$2,500–3,000</td><td class="py-1.5 text-[var(--success)]">超抵！慳 $500–900</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Acne Studios（衛衣 / 牛仔褲）</td><td class="py-1.5 pr-3">$3,010–3,510 / $2,840–3,760</td><td class="py-1.5 pr-3">$3,600–4,300 / $3,500–4,600</td><td class="py-1.5 text-[var(--success)]">退稅後平約 20–25%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Our Legacy（恤衫 / 開衫 / 靴）</td><td class="py-1.5 pr-3">$1,840–2,425 / $3,180–4,350 / $3,760–5,435</td><td class="py-1.5 pr-3">$2,300–3,000 / $4,000–5,400 / $4,600–6,800</td><td class="py-1.5 text-[var(--success)]">歐陸買款齊平 20–25%</td></tr>
+              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">極簡時裝 / 針織</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Acne Studios（Mohair 頸巾）</td><td class="py-1.5 pr-3">$1,920–2,340（退稅 ~$1,710–2,080）</td><td class="py-1.5 pr-3">$2,500–3,000</td><td class="py-1.5 text-[var(--success)]">超抵！慳 $500–900</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Acne Studios（衛衣 / 牛仔褲）</td><td class="py-1.5 pr-3">$3,010–3,510 / $2,840–3,760</td><td class="py-1.5 pr-3">$3,600–4,300 / $3,500–4,600</td><td class="py-1.5 text-[var(--success)]">平約 20–25%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Our Legacy（恤衫 / 開衫 / 靴）</td><td class="py-1.5 pr-3">$1,840–2,425 / $3,180–4,350 / $3,760–5,435</td><td class="py-1.5 pr-3">$2,300–3,000 / $4,000–5,400 / $4,600–6,800</td><td class="py-1.5 text-[var(--success)]">平 20–25%</td></tr>
               <tr><td class="py-1.5 pr-3 font-medium">AMI / Maison Kitsuné（Tee / 冷衫）</td><td class="py-1.5 pr-3">$920–1,255 / $2,340–3,510</td><td class="py-1.5 pr-3">$1,200–1,600 / $3,100–4,600</td><td class="py-1.5 text-[var(--success)]">法國主場平 25–30%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">A.P.C.（Tote / 牛仔褲 / 小皮袋）</td><td class="py-1.5 pr-3">$920–1,170 / $1,505–1,840 / $2,930–4,600</td><td class="py-1.5 pr-3">$1,250–1,550 / $1,900–2,400 / $3,800–5,900</td><td class="py-1.5 text-[var(--success)]">巴黎買平約 25–30%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">COS / Arket（羊毛冷衫 / 大褸）</td><td class="py-1.5 pr-3">$670–1,090 / $1,590–2,425</td><td class="py-1.5 pr-3">$890–1,390 / $2,190–3,290（Arket HK 無店）</td><td class="py-1.5 text-[var(--success)]">高 CP，平約 25%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">蘇格蘭羊絨頸巾（愛丁堡）</td><td class="py-1.5 pr-3">$1,300–1,850</td><td class="py-1.5 pr-3">同級香港約 $2,000–2,800</td><td class="py-1.5 text-[var(--success)]">愛丁堡必買手信</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">A.P.C.（Tote / 牛仔褲 / 小皮袋）</td><td class="py-1.5 pr-3">$920–1,170 / $1,505–1,840 / $2,930–4,600</td><td class="py-1.5 pr-3">$1,250–1,550 / $1,900–2,400 / $3,800–5,900</td><td class="py-1.5 text-[var(--success)]">平 25–30%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">COS / Arket（冷衫 / 大褸）</td><td class="py-1.5 pr-3">$670–1,090 / $1,590–2,425</td><td class="py-1.5 pr-3">$890–1,390 / $2,190–3,290（Arket HK無）</td><td class="py-1.5 text-[var(--success)]">高 CP，平約 25%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">蘇格蘭羊絨頸巾（愛丁堡）</td><td class="py-1.5 pr-3">$1,300–1,850</td><td class="py-1.5 pr-3">同級香港約 $2,000–2,800</td><td class="py-1.5 text-[var(--success)]">愛丁堡必買</td></tr>
 
-              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">銀飾 / 眼鏡 / 潮流配件（Chrome Hearts 延伸）</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Chrome Hearts（925 銀戒 / 吊墜 / 衛衣）</td><td class="py-1.5 pr-3">$3,760–6,270+ / $4,180–7,525+ / $6,270–9,200+</td><td class="py-1.5 pr-3">專櫃極缺貨；水貨/二手炒高 1.5–2 倍</td><td class="py-1.5 text-[var(--success)]">撞到現貨即買（可保值）</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Gentle Monster（太陽眼鏡）</td><td class="py-1.5 pr-3">$2,005–2,675（退稅後 ~$1,785–2,380）</td><td class="py-1.5 pr-3">$2,050–2,380（溥儀）</td><td class="py-1.5">差唔多價，勝在巴黎新店款齊</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">The Great Frog（倫敦手作銀戒）</td><td class="py-1.5 pr-3">$2,000–3,600</td><td class="py-1.5 pr-3">香港無專門店</td><td class="py-1.5">倫敦 Soho 獨有</td></tr>
+              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">銀飾 / 眼鏡 / 潮流配件</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Chrome Hearts（925 銀戒 / 吊墜 / 衛衣）</td><td class="py-1.5 pr-3">$3,760–6,270+ / $4,180–7,525+ / $6,270–9,200+</td><td class="py-1.5 pr-3">極缺貨；二手炒高 1.5–2 倍</td><td class="py-1.5 text-[var(--success)]">撞到現貨即買</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Gentle Monster（太陽眼鏡）</td><td class="py-1.5 pr-3">$2,005–2,675（退稅 ~$1,785–2,380）</td><td class="py-1.5 pr-3">$2,050–2,380（溥儀）</td><td class="py-1.5">巴黎新旗艦款齊</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">The Great Frog（倫敦銀戒）</td><td class="py-1.5 pr-3">$2,000–3,600</td><td class="py-1.5 pr-3">無專門店</td><td class="py-1.5">倫敦 Soho 獨有</td></tr>
               <tr><td class="py-1.5 pr-3 font-medium">Vivienne Westwood（土星頸鏈）</td><td class="py-1.5 pr-3">$1,200–1,900</td><td class="py-1.5 pr-3">$1,600–2,600</td><td class="py-1.5 text-[var(--success)]">英國買平 20–30%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Freitag（蘇黎世郵差袋 / 銀包）</td><td class="py-1.5 pr-3">$1,350–2,340 / $405–810</td><td class="py-1.5 pr-3">$1,600–2,700 / $500–950</td><td class="py-1.5">總部旗艦揀獨一無二配色</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Freitag（蘇黎世郵差袋 / 銀包）</td><td class="py-1.5 pr-3">$1,350–2,340 / $405–810</td><td class="py-1.5 pr-3">$1,600–2,700 / $500–950</td><td class="py-1.5">總部揀獨一無二配色</td></tr>
 
-              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">香水 & 沙龍香氛（Zara / Diptyque / Chanel / Hermès）</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Zara（Jo Malone 聯乘 90–100ml）</td><td class="py-1.5 pr-3">$210–295</td><td class="py-1.5 pr-3">$359–399</td><td class="py-1.5 text-[var(--success)]">平約 $100–150，極抵！</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Buly 1803（水性香水 75ml / 潤唇膏）</td><td class="py-1.5 pr-3">$1,170–1,465 / $335–400</td><td class="py-1.5 pr-3">$1,450–1,750 / $400–450</td><td class="py-1.5 text-[var(--success)]">巴黎退稅平約 20%+免費刻字</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Diptyque（EDP 75ml，如 Orphéon）</td><td class="py-1.5 pr-3">$1,505–1,755（退稅後 ~$1,340–1,560）</td><td class="py-1.5 pr-3">專櫃 $1,650–1,780（水貨 $1,288–1,480）</td><td class="py-1.5">退稅後平少少，巴黎總店有氣氛</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Byredo / Le Labo（100ml）</td><td class="py-1.5 pr-3">$2,005–2,590（退稅後 ~$1,785–2,305）</td><td class="py-1.5 pr-3">$2,250–2,900</td><td class="py-1.5 text-[var(--success)]">歐盟退稅平 $300–600</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Santa Maria Novella（50–100ml）</td><td class="py-1.5 pr-3">$795–1,255</td><td class="py-1.5 pr-3">$1,100–1,650</td><td class="py-1.5 text-[var(--success)]">羅馬買平約 25–30%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Penhaligon's（經典 / 獸首）</td><td class="py-1.5 pr-3">$1,650–1,850 / $2,450–2,650</td><td class="py-1.5 pr-3">$1,850–2,100 / $2,650–2,950</td><td class="py-1.5">英國買略平 $200–300</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Chanel / Hermès（香水 100ml / 絲巾銀包）</td><td class="py-1.5 pr-3">$1,090–1,545 / $3,760–9,200+</td><td class="py-1.5 pr-3">$1,300–1,850 / $4,600–11,500+</td><td class="py-1.5 text-[var(--success)]">巴黎買＋退稅平約 20–25%</td></tr>
+              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">香水 & 沙龍香氛</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Zara（Jo Malone 聯乘 90–100ml）</td><td class="py-1.5 pr-3">$210–295</td><td class="py-1.5 pr-3">$359–399</td><td class="py-1.5 text-[var(--success)]">平約 $100–150</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Buly 1803（水性香水 / 潤唇膏）</td><td class="py-1.5 pr-3">$1,170–1,465 / $335–400</td><td class="py-1.5 pr-3">$1,450–1,750 / $400–450</td><td class="py-1.5 text-[var(--success)]">平 20% + 免費刻字</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Diptyque（EDP 75ml，Orphéon）</td><td class="py-1.5 pr-3">$1,505–1,755（退稅 ~$1,340–1,560）</td><td class="py-1.5 pr-3">專櫃 $1,650–1,780（水貨 $1,288–1,480）</td><td class="py-1.5">退稅後略平</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Byredo / Le Labo（100ml）</td><td class="py-1.5 pr-3">$2,005–2,590（退稅 ~$1,785–2,305）</td><td class="py-1.5 pr-3">$2,250–2,900</td><td class="py-1.5 text-[var(--success)]">歐盟退稅平 $300–600</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Santa Maria Novella（50–100ml）</td><td class="py-1.5 pr-3">$795–1,255</td><td class="py-1.5 pr-3">$1,100–1,650</td><td class="py-1.5 text-[var(--success)]">羅馬平 25–30%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Penhaligon's（經典 / 獸首）</td><td class="py-1.5 pr-3">$1,650–1,850 / $2,450–2,650</td><td class="py-1.5 pr-3">$1,850–2,100 / $2,650–2,950</td><td class="py-1.5">英國買平 $200–300</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Chanel / Hermès（香水 / 絲巾銀包）</td><td class="py-1.5 pr-3">$1,090–1,545 / $3,760–9,200+</td><td class="py-1.5 pr-3">$1,300–1,850 / $4,600–11,500+</td><td class="py-1.5 text-[var(--success)]">巴黎買＋退稅平 20–25%</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)]">以上全為港幣（HK$）估算。巴黎 <code>Soldes</code> 減價期服飾可再減 30–50%；奢華品牌及經典香水一般無減價，但<strong>歐盟退稅後依然最平</strong>。</p>
       </div>
 
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5 searchable">
-        <h2 class="text-sm font-bold">各城市掃貨熱點速查</h2>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2 searchable">
+        <h2 class="text-sm font-bold">各城市掃貨熱點速查（含 Chrome Hearts 預約）</h2>
         <div class="divide-y divide-[var(--border)] text-xs">
-          <div class="py-2"><strong>🇫🇷 巴黎（主戰場・有退稅）：</strong>Le Marais 瑪黑區（Supreme、Stüssy、Kith、Acne、Our Legacy、<strong>Gentle Monster</strong>、Diptyque、Le Labo、Byredo、Buly 1803）｜<strong>Chrome Hearts</strong>：18 Avenue Montaigne（<strong>需預約</strong>）｜Hermès / Chanel / Goyard / 老佛爺百貨。</div>
-          <div class="py-2"><strong>🇮🇹 羅馬（有退稅）：</strong>Via dei Condotti / Via del Corso（奢華、Zara 旗艦、Stone Island / C.P. Company）｜<strong>Santa Maria Novella</strong> 百年香氛｜Monti 區古著銀飾。</div>
-          <div class="py-2"><strong>🇬🇧 曼徹斯特（無退稅）：</strong>Selfridges Exchange Square（<strong>Chrome Hearts 需預約</strong>、Acne、Represent、Diptyque、Byredo）｜King St <code>Crepslocker</code> 限量球鞋潮牌｜Northern Quarter 古著／Carhartt WIP。</div>
-          <div class="py-2"><strong>🏴󠁧󠁢󠁳󠁣󠁴󠁿 愛丁堡（無退稅）：</strong>蘇格蘭純羊絨頸巾冷衫（Johnstons of Elgin / Brora）｜Multrees Walk｜Penhaligon's。</div>
-          <div class="py-2"><strong>🇬🇧 倫敦（潮牌之都・無退稅）：</strong>Soho（Supreme、Stüssy、Palace、Patta、Aimé Leon Dore、The Great Frog、<strong>Dover Street Market</strong>）｜<strong>Chrome Hearts Selfridges 飾物廳（可 Walk-in！）</strong> & Mount Row（需預約）｜Shoreditch（Goodhood、Y2K 古著搵似 9090 單品）。</div>
-          <div class="py-2"><strong>🇭🇺 布達佩斯（有退稅）：</strong><code>Neroli Luxury Perfumery</code> 小眾香氛選物｜District VII 平價古著。</div>
-          <div class="py-2"><strong>🇦🇹 維也納（有退稅）：</strong>Neubau 第 7 區潮流古著｜<code>PARK Concept Store</code>（Acne / Our Legacy / Margiela）｜Kohlmarkt 精品 & Wiener Blut 香水。</div>
-          <div class="py-2"><strong>🇨🇭 蘇黎世：</strong><strong>Freitag 貨櫃旗艦店</strong>（獨一無二環保帆布袋）。</div>
+          <div class="py-2"><strong>🇫🇷 巴黎：</strong>Le Marais 瑪黑區（Supreme、Stüssy、Kith、Acne、Our Legacy、<strong>Gentle Monster</strong>、Diptyque、Le Labo、Byredo、Buly 1803）｜<strong>Chrome Hearts</strong>：18 Avenue Montaigne（<strong>需預約</strong>）｜老佛爺 / Faubourg Saint-Honoré（Hermès / Chanel / Goyard）。</div>
+          <div class="py-2"><strong>🇮🇹 羅馬：</strong>Via dei Condotti / Via del Corso（奢華、Zara 旗艦、Stone Island / C.P.）｜<strong>Santa Maria Novella</strong>｜Monti 區（Via del Boschetto 古著銀飾）。</div>
+          <div class="py-2"><strong>🇬🇧 曼徹斯特：</strong>Selfridges Exchange Square（<strong>Chrome Hearts 需預約</strong>、Acne、Represent、Diptyque、Byredo）｜King St <code>Crepslocker</code>｜Northern Quarter 古著 / Carhartt WIP。</div>
+          <div class="py-2"><strong>🏴󠁧󠁢󠁳󠁣󠁴󠁿 愛丁堡：</strong>Johnstons of Elgin / Brora 羊絨頸巾冷衫｜Multrees Walk｜Penhaligon's。</div>
+          <div class="py-2"><strong>🇬🇧 倫敦：</strong>Soho（Supreme、Stüssy、Palace、Patta、Aimé Leon Dore、The Great Frog、<strong>Dover Street Market</strong>）｜<strong>Chrome Hearts Selfridges 飾物廳（可 Walk-in！）</strong> & Mount Row（需預約）｜Shoreditch（Goodhood、Y2K 古著）。</div>
+          <div class="py-2"><strong>🇭🇺 布達佩斯：</strong><code>Neroli Luxury Perfumery</code>｜District VII（Kazinczy 街古著）。</div>
+          <div class="py-2"><strong>🇦🇹 維也納：</strong>Neubau 第 7 區潮流古著｜<code>PARK Concept Store</code>｜Kohlmarkt & Wiener Blut 香水。</div>
+          <div class="py-2"><strong>🇨🇭 蘇黎世：</strong><strong>Freitag 貨櫃旗艦店</strong>（回收帆布袋）。</div>
         </div>
       </div>
     </section>
@@ -539,197 +460,202 @@ Booking Reference: [你的訂單編號]</pre>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold">冬季歐洲＋睇波執喼清單（自動記住剔選狀態）</h2>
+            <h2 class="text-sm font-bold">冬季歐洲＋睇波執喼清單（自動記住剔選）</h2>
             <p class="text-xs text-[var(--muted-foreground)]">已完成 <span id="pack-progress" class="font-semibold text-[var(--foreground)] tabular-nums">0 / 0</span> 項</p>
           </div>
-          <button id="reset-packing" class="rounded-lg border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">重設剔選</button>
+          <button id="reset-packing" class="rounded-lg border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">重設</button>
         </div>
         <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden">
           <div id="pack-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
-
       <div id="packing-groups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
   </main>
 
   <script>
-    // ---------- Data ----------
+    const FX_RATES = { EUR: 8.36, GBP: 10.01, CHF: 9.0, HUF: 0.0228, MYR: 1.87, USD: 7.84 };
+
     const PREP_ITEMS = [
-      { id: 'prep-eta', label: '申請英國 UK ETA（£20/人，官方 App，預 ≥3 工作天）' },
-      { id: 'prep-mdac', label: '填馬來西亞 MDAC（1月7日或之後，抵 KL 前 3 日內）' },
-      { id: 'prep-ins', label: '買 26 日歐洲＋英國旅遊保險（包延誤/取消）' },
-      { id: 'prep-esim', label: '買歐洲＋英國 30 日 eSIM（出發前裝好）' },
-      { id: 'prep-isic', label: '準備實體學生證 / ISIC（梵蒂岡、國會、美泉宮折扣）' },
-      { id: 'prep-paris-old', label: '取消巴黎舊 Agoda（死線 12月29日）' },
-      { id: 'prep-rome-dup', label: '決定羅馬留 The Hive，1月9日前取消另一張' },
-      { id: 'prep-manc-dup', label: '1月19日前取消原曼城 1/23–25 Agoda，改訂約克+曼城1晚' },
-      { id: 'prep-lon-dup', label: '決定倫敦留 Trip(Paid) 定 Agoda，取消另一張' },
-      { id: 'prep-mu-tix', label: '鎖定雙紅會（1/24）及追蹤拜仁場（1/20）門票' },
-      { id: 'prep-museums', label: '預訂羅浮宮（1/14）、鬥獸場（1/17）、梵蒂岡（1/18）' },
-      { id: 'prep-rail', label: '買 UK Two Together Railcard（£35）+ 英國/ÖBB 早鳥火車' },
-      { id: 'prep-cash', label: '兌換 €200–250、£30–50、RM 150–250（HUF/CHF 0）' },
-      { id: 'prep-ch', label: '如去 Chrome Hearts 巴黎/曼城/倫敦 Mount Row，先電郵預約' }
+      { id: 'p-eta', label: '申請英國 UK ETA（£20/人，官方 App，預 ≥3 工作天）' },
+      { id: 'p-mdac', label: '填馬來西亞 MDAC（1/7 後，抵 KL 前 3 日內）' },
+      { id: 'p-ins', label: '買 26 日歐洲＋英國旅遊保險（包延誤/取消）' },
+      { id: 'p-esim', label: '買歐洲＋英國 30 日 eSIM（出發前裝好）' },
+      { id: 'p-isic', label: '帶實體學生證 / ISIC（梵蒂岡/國會/美泉宮折）' },
+      { id: 'p-par', label: '確認取消巴黎舊 Agoda（死線 12/29）' },
+      { id: 'p-rom', label: '保留羅馬 The Hive，取消另一張（1/9 前）' },
+      { id: 'p-manc', label: '1/19 前取消曼城 1/23–25 Agoda，改訂約克+曼城1晚' },
+      { id: 'p-lon', label: '倫敦 Trip(Paid) / Agoda 二留一' },
+      { id: 'p-tix', label: '買好雙紅會（1/24）及拜仁場（1/20）波飛' },
+      { id: 'p-mus', label: '預約羅浮宮（1/14）、鬥獸場（1/17）、梵蒂岡（1/18）' },
+      { id: 'p-rail', label: '買 UK Two Together Railcard + 英國/ÖBB 早鳥火車' },
+      { id: 'p-cash', label: '準備現金：€200–250、£30–50、RM 150–250' },
+      { id: 'p-ch', label: '如去 Chrome Hearts 巴黎/曼城/倫敦 Mount Row，先電郵預約' }
     ];
 
     const CITIES = [
       {
-        id: 'kl', flag: '🇲🇾', name: '吉隆坡', date: '1/10（日）', nights: '1晚',
-        stay: 'Santa Grand Signature KL（HK$609 包雙早餐，1/5 扣數）',
-        transit: '步行 5 分鐘到 Dang Wangi LRT、9–10 分鐘到 Masjid Jamek LRT。',
-        must: 'BIGBANG Bukit Jalil 演唱會（19:00）。',
-        tips: 'Check-in 現場另付 RM 10 旅遊稅 + RM 200 可退按金；散場難叫 Grab，預先睇定 LRT 尾班車。1/11 晚去機場搭凌晨機。'
+        id: 'kl', flag: '🇲🇾', name: '吉隆坡', date: '1/10–11（日–一）', nights: '1晚',
+        stay: 'Santa Grand Signature KL（包雙早餐；現場 RM10 稅 + RM200 按金）',
+        transit: 'KLIA Ekspres 至 KL Sentral 轉 LRT；酒店行 5 分鐘到 Dang Wangi、9 分鐘到 Masjid Jamek。',
+        plan: ['1/10（日）：Check-in 放低行李 → 19:00 Bukit Jalil BIGBANG 演唱會。', '1/11（一）：市區食嘢買手信 → 夜晚出發往 KLIA 搭 02:00 凌晨機。'],
+        tips: '散場難叫 Grab，預先睇好 LRT 尾班車；保留部分馬幣應付夜市。'
       },
       {
         id: 'doh', flag: '🇶🇦', name: '多哈轉機', date: '1/12 凌晨', nights: '0晚',
         stay: 'Qatar Option A：KUL 02:00 → DOH 04:45 → 08:10 → CDG 13:15',
-        transit: '轉機 3 小時 25 分鐘非常充裕；HKSAR 護照 30 日免簽。',
-        must: 'Hamad 國際機場轉機／休息。',
-        tips: '機場冷氣偏凍，帶薄外套上機；留意隨身液體限制。'
+        transit: '轉機 3h25m，HKSAR 護照 30 日免簽。',
+        plan: ['機場冷氣偏凍，帶薄外套；預留時間過安檢（留意液體限制）。'],
+        tips: '建議喺飛機上補眠，落巴黎直接開玩。'
       },
       {
         id: 'par', flag: '🇫🇷', name: '巴黎', date: '1/12–15（二–五）', nights: '4晚',
-        stay: 'Aparthotel Adagio Paris Montrouge（Trip HK$2,945 連稅，25㎡ 廚房）',
-        transit: '行 8–10 分鐘到地鐵 4 號線 Mairie de Montrouge，一線直達市中心。',
-        must: '巴黎迪士尼（1/13 已付 HK$1,328）、羅浮宮（1/14）、奧賽/凱旋門、瑪黑區掃貨 + Soldes 減價。',
-        tips: '羅浮宮逢週二休館（避開 1/12）；地鐵 4 號線及熱點扒手極多，全程用手機掛繩；無傳統大賭場。'
+        stay: 'Adagio Paris Montrouge（25㎡ 廚房；行 8–10 分鐘到 4 號線）',
+        transit: 'CDG 搭 RER B 直入市區轉 4 號線（約 55–65 分鐘）；去迪士尼搭 RER A 至 Marne-la-Vallée。',
+        plan: [
+          '1/12（二）：13:15 抵步 → Check-in → 艾菲爾鐵塔夜景 / 塞納河（<strong>羅浮宮週二休館！</strong>）。',
+          '1/13（三）：巴黎迪士尼全日（已付）。',
+          '1/14（四）：羅浮宮 → 杜樂麗花園 → 凱旋門 / 香榭麗舍。',
+          '1/15（五）：瑪黑區掃貨（Soldes 減價 + Gentle Monster + Buly 刻字 + Diptyque）→ 奧賽 / 聖徒禮拜堂。'
+        ],
+        tips: '地鐵 4 號線及旅遊熱點扒手極多，全程用手機掛繩；大牌香水記得開退稅單；無傳統賭場。'
       },
       {
         id: 'rom', flag: '🇮🇹', name: '羅馬', date: '1/16–18（六–一）', nights: '3晚',
-        stay: '建議留 The Hive Hotel（Trip HK$2,681，現場 €45 城市稅，前台開至 00:00）',
-        transit: '1/16 約 16:00 巴黎飛抵羅馬；飯店近 Termini 車站。',
-        must: '1/17（日）鬥獸場/古羅馬廣場/許願池；1/18（一）梵蒂岡博物館 + 聖伯多祿大殿。',
-        tips: '梵蒂岡逢週日休館（必排週一 1/18）；Termini 入夜周邊較雜，避免行暗巷；無傳統大賭場。'
+        stay: 'The Hive Hotel（近 Termini，現場 €45 城市稅，前台開至 00:00）',
+        transit: '1/16 ~16:00 飛抵 FCO → Leonardo Express 直達 Termini（32 分鐘）。',
+        plan: [
+          '1/16（六）：抵達 Check-in → 特雷維噴泉夜景 / 西班牙階梯。',
+          '1/17（日）：羅馬鬥獸場 → 古羅馬廣場 → 萬神殿 → Navona 廣場。',
+          '1/18（一）：<strong>梵蒂岡博物館（週日休館，必排週一！）</strong>→ 聖伯多祿大殿 → 下午 Via del Corso / Monti 逛街。'
+        ],
+        tips: 'Termini 周邊入夜較雜，避免行暗巷；巴士扒手多；無傳統賭場。'
       },
       {
         id: 'man1', flag: '🇬🇧', name: '曼徹斯特 (首段)', date: '1/19–20（二–三）', nights: '2晚',
-        stay: 'Airbnb（HK$1,238，取消死線 Jan 6 / 13）',
-        transit: '1/19 羅馬飛抵曼城；Metrolink 輕鐵往返奧脫福開波前後極逼。',
-        must: '1/20（三）20:00 歐聯 曼聯 vs 拜仁；Northern Quarter、Selfridges CH、Manchester235 / Genting 賭場（帶實體護照）。',
-        tips: '睇波禁大背囊及長遮，預留至少 1 小時安檢。'
+        stay: 'Airbnb（近市中心，拜仁場）',
+        transit: 'MAN 機場搭火車約 20 分鐘到 Piccadilly；去奧脫福搭 Metrolink 輕鐵。',
+        plan: [
+          '1/19（二）：羅馬飛抵 → Northern Quarter 逛街 / Selfridges（CH 需預約）。',
+          '1/20（三）：曼城座堂 / 國家足球博物館 → <strong>20:00 歐聯 曼聯 vs 拜仁</strong>。'
+        ],
+        tips: '夜間賭場：Manchester235 / Genting（必帶實體護照）。睇波禁大背囊與長遮。'
       },
       {
         id: 'edi', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', name: '愛丁堡', date: '1/21–22（四–五）', nights: '2晚',
-        stay: 'Agoda（HK$1,673，死線 15/1）',
-        transit: '1/21 曼城 Piccadilly → 愛丁堡；大喼留曼城（Bounce / 酒店），只帶輕便背囊。',
-        must: '愛丁堡城堡、皇家一英里、卡爾頓山日落、亞瑟王座（視風速）。',
-        tips: '1 月約 16:00 天黑，戶外集中朝早至下午 3 點；蘇格蘭風大濕冷，防風外套必備。'
+        stay: 'Agoda（輕裝背囊入住；大喼留曼城）',
+        transit: '1/21 曼城 Piccadilly → 愛丁堡 Waverley（約 3–3.5 小時）。',
+        plan: [
+          '1/21（四）：抵達 → 皇家一英里 → 卡爾頓山日落（~16:00 天黑）。',
+          '1/22（五）：朝早入愛丁堡城堡（避日落）→ 羊絨店掃貨 → 舊城夜景。'
+        ],
+        tips: '蘇格蘭風大濕冷，防風外套必備；日照極短，戶外景點集中 15:00 前。'
       },
       {
-        id: 'yrk', flag: '🇬🇧', name: '約克 (新增過夜)', date: '1/23（六）', nights: '1晚',
+        id: 'yrk', flag: '🇬🇧', name: '約克 (過夜)', date: '1/23（六）', nights: '1晚',
         stay: '待訂（預算 HK$1,000，取代曼城最貴週六晚）',
-        transit: '1/23 早上愛丁堡 → 約克（LNER ~2.5 小時）。',
-        must: '肉鋪街（The Shambles）、約克大教堂、古城牆及夜景。',
-        tips: '1/24（日）早上搭火車返曼城（建議買 12:00–13:00 前到達班次，防星期日工程延誤！）。'
+        transit: '1/23 早上愛丁堡 → 約克（LNER 約 2.5 小時，落車即玩唔使寄行李）。',
+        plan: ['1/23（六）：Check-in → 肉鋪街（The Shambles）→ 約克大教堂 → 古城牆散步及夜景。'],
+        tips: '第二朝 1/24 返曼城，建議買 12:00–13:00 前到達班次（預留星期日火車工程延誤緩衝）。'
       },
       {
         id: 'man2', flag: '🇬🇧', name: '曼徹斯特 (雙紅會)', date: '1/24（日）', nights: '1晚',
-        stay: '待訂 1 晚（預算 HK$1,200）；取消原 1/23–25 Agoda（死線 19/1）',
-        transit: '抵曼城取回寄存大喼，放低行李即去奧脫福。',
-        must: '1/24（日）16:30 英超 曼聯 vs 利物浦（雙紅會）。',
-        tips: '切勿喺主隊區著利物浦波衫或慶祝客隊入波；提早 1 小時過安檢，散場可考慮步行 30–40 分鐘返市中心。'
+        stay: '待訂 1 晚（預算 HK$1,200，原 2 晚 Agoda 1/19 前取消）',
+        transit: '抵曼城取回寄存大喼 → 酒店放行李 → 提前 1 小時去奧脫福。',
+        plan: ['1/24（日）：<strong>16:30 英超 曼聯 vs 利物浦（雙紅會）</strong>→ 散場如電車爆滿可步行約 35 分鐘回市中心。'],
+        tips: '主隊區嚴禁著客隊波衫或表露支持利物浦。'
       },
       {
         id: 'lon', flag: '🇬🇧', name: '倫敦', date: '1/25–27（一–三）', nights: '3晚',
-        stay: 'Trip (Paid HK$2,974) / Luma Concept Hammersmith（Agoda HK$2,310，二留一）',
-        transit: 'Hammersmith 匯聚 4 條地鐵線；地鐵全程用 SCB Smart 拍卡享每日封頂（同卡出入）。',
-        must: '大英博物館、大笨鐘/塔橋、Borough Market、1/27 史丹福橋皇馬（已付 £129.50）、Soho 潮牌、Hippodrome 賭場（Casual，帶護照）。',
-        tips: '倫敦街頭電單車搶手機常見，咪喺馬路邊邊行邊睇電話。'
+        stay: 'Luma Hammersmith（近 4 條地鐵線）/ Trip Paid（二留一）',
+        transit: '曼城 → Euston（約 2 小時）；地鐵全程拍 SCB Smart Card 享每日封頂（同卡出入）。',
+        plan: [
+          '1/25（一）：抵達 → Soho 潮牌 / Dover Street Market → Hippodrome 賭場（Casual + 護照）。',
+          '1/26（二）：大英博物館 / 西敏寺大笨鐘 / 倫敦塔橋 / Borough Market → Selfridges CH Walk-in。',
+          '1/27（三）：Shoreditch 古著 / Goodhood → <strong>20:00 史丹福橋 薩克達 vs 皇馬（已付）</strong>。'
+        ],
+        tips: '街頭電單車搶手機常見，咪喺馬路邊邊行邊睇電話。'
       },
       {
         id: 'bud', flag: '🇭🇺', name: '布達佩斯', date: '1/28–29（四–五）', nights: '2晚',
-        stay: 'Collect Residence（Trip HK$1,036，死線 22/1，安全第 VI 區＋免費洗衣房！）',
-        transit: '倫敦飛抵 BUD；全程拍卡免唱 HUF；叫車只用 Bolt，切勿截街邊的士。',
-        must: '國會大廈（24歲下學生半價）、漁人堡、多瑙河夜遊船、塞切尼溫泉（帶泳衣拖鞋）、Neroli 香氛。',
-        tips: '可趁今站地下室免費洗衣房洗哂成趟前段衫！'
+        stay: 'Collect Residence（第 VI 區，<strong>地下室免費洗衣房</strong>）',
+        transit: '倫敦飛抵 BUD → 機場 100E 巴士直達市中心；市內叫車只用 Bolt，拍卡免唱 HUF。',
+        plan: [
+          '1/28（四）：塞切尼溫泉（帶泳衣拖鞋）→ 多瑙河夜遊船睇國會夜景。',
+          '1/29（五）：國會大廈（ISIC 半價）→ 漁人堡 / 布達城堡 → Neroli 香氛 → <strong>返酒店免費洗衫！</strong>'
+        ],
+        tips: '切勿截街邊的士（易濫收車資）。'
       },
       {
         id: 'vie', flag: '🇦🇹', name: '維也納', date: '1/30–31（六–日）', nights: '2晚',
-        stay: 'Citadines Danube Vienna（Trip HK$1,407，死線 27/1）',
-        transit: '布達佩斯搭 ÖBB 直達；酒店行 1–2 分鐘到 U1 Kagran（11 分鐘到市中心 Stephansplatz）。',
-        must: '美泉宮（學生 €31.5）、美景宮、聖史蒂芬大教堂、金色大廳/歌劇院、Neubau 區選物、Casino Wien（Smart Casual + 護照）。',
-        tips: '1/31（星期日）超市及大部分商店關門（餐飲除外），記得提前補給。'
+        stay: 'Citadines Danube Vienna（U1 Kagran 站 1–2 分鐘）',
+        transit: '布達佩斯 Keleti → 維也納 Hbf（ÖBB 2h40m）；U1 直達市中心 11 分鐘。',
+        plan: [
+          '1/30（六）：聖史蒂芬大教堂 → 霍夫堡 → Neubau 第 7 區選物 → 國家歌劇院 / Casino Wien（Smart Casual + 護照）。',
+          '1/31（日）：美泉宮（ISIC 優惠）→ 美景宮 → 中央咖啡館。'
+        ],
+        tips: '<strong>1/31（星期日）大部分超市及商店關門</strong>（餐廳除外），記得星期六先買補給。'
       },
       {
         id: 'szg', flag: '🇦🇹', name: '薩爾斯堡 & 哈爾施塔特', date: '2/1–2（一–二）', nights: '2晚',
-        stay: 'Agoda（HK$1,437，死線 23/1）',
-        transit: '維也納搭 ÖBB；2/2 去哈爾施塔特搭火車＋渡輪（帶現金付渡輪）。',
-        must: '莫札特出生地、薩爾斯堡要塞、Salzburg Card 24h（€35）、Casino Salzburg（Smart Casual + 護照）、2/2 哈爾施塔特一日遊。',
-        tips: '冬天落雪兼日照短，哈爾施塔特朝早去、15:00–16:00 前離開；離開奧地利前處理歐盟退稅單！'
+        stay: 'Agoda（近舊城 / Hbf）',
+        transit: '維也納 → 薩爾斯堡（ÖBB 2h30m）；2/2 哈爾施塔特火車/150號巴士轉渡輪（<strong>渡輪預備現金</strong>）。',
+        plan: [
+          '2/1（一）：用 Salzburg Card 24h 遊要塞、莫札特出生地、米拉貝爾花園 → Casino Salzburg（Smart Casual + 護照）。',
+          '2/2（二）：哈爾施塔特一日遊（朝早去，15:00–16:00 前走避天黑）。'
+        ],
+        tips: '<strong>關鍵：</strong>所有歐盟退稅單須於離開奧地利前往瑞士前處理蓋章！'
       },
       {
         id: 'zrh', flag: '🇨🇭', name: '蘇黎世 → 回港', date: '2/3–5（三–五）', nights: '1晚',
-        stay: 'Agoda（HK$1,135，死線 25/1，翌日 10 分鐘火車去機場）',
-        transit: '2/3 日間乘阿爾卑斯山脈觀光火車（揀靠窗位！）。',
-        must: '蘇黎世湖、班霍夫大街、林登霍夫山、Freitag 旗艦店、Swiss Casinos Zürich（Smart Casual + 護照）。',
-        tips: '瑞士物價極高，無須唱 CHF；2/4 飛回港，2/5 抵港。'
+        stay: 'Agoda（翌晨火車 10 分鐘去機場）',
+        transit: '2/3 日間乘阿爾卑斯觀光火車（5h20m，揀靠窗位！）。',
+        plan: [
+          '2/3（三）：班霍夫大街 → 林登霍夫山俯瞰舊城 → Freitag 貨櫃旗艦店 → Swiss Casinos Zürich（Smart Casual + 護照）。',
+          '2/4（四）：前往蘇黎世機場返港（2/5 抵港）。'
+        ],
+        tips: '全程拍卡，無須兌換瑞士法郎 CHF。'
       }
     ];
 
     const PACKING_GROUPS = [
       {
-        title: '🧥 保暖與防滑（1月可跌破 0°C 及落雪）',
-        items: [
-          '防水防滑波鞋或雪靴（踩雪/濕石板路必備）',
-          '厚羊毛襪（多帶幾對）',
-          '發熱內衣（Heattech）+ 中層冷衫/抓毛',
-          '防風防水羽絨外套',
-          '頸巾、冷帽、觸控保暖手套',
-          '暖包（睇夜波站足 2 小時必備）',
-          '泳衣 + 拖鞋（布達佩斯溫泉）'
-        ]
+        title: '🧥 保暖與防滑（1月可跌破 0°C / 落雪）',
+        items: ['防水防滑波鞋或雪靴', '厚羊毛襪（多對）', '發熱內衣 Heattech + 中層抓毛/冷衫', '防風防水羽絨外套', '頸巾、冷帽、觸控保暖手套', '暖包（睇夜波必備）', '泳衣 + 拖鞋（布達佩斯溫泉）']
       },
       {
-        title: '🧴 酒店缺漏／提升舒適度用品',
-        items: [
-          '即棄壓縮毛巾 / 浴巾',
-          '即棄酒店拖鞋（歐洲大多唔提供）',
-          '旅行摺疊電熱水壺',
-          '萬能轉插 + 多頭拖板（跨英 G 型、歐雙圓、瑞士 J 型！）',
-          '護唇膏、潤手霜、保濕護膚品（歐洲室內暖氣極乾）',
-          '常用藥（退燒止痛、腸胃、感冒藥、膠布）'
-        ]
+        title: '🧴 酒店缺漏／提升舒適度',
+        items: ['即棄壓縮毛巾 / 浴巾', '即棄酒店拖鞋', '旅行摺疊電熱水壺', '萬能轉插 + 多頭拖板（跨英 G 型、歐雙圓、瑞士 J 型！）', '護唇膏 / 潤手霜 / 保濕（暖氣極乾）', '常用藥（退燒止痛、腸胃、感冒、膠布）']
       },
       {
-        title: '🔒 防盜、證件 & 睇波安檢',
-        items: [
-          '實體護照正本（入境、賭場、球場必查）',
-          '實體學生證 / ISIC + 旅遊保險副本',
-          '手機防盜掛繩（巴黎、羅馬、倫敦必用）',
-          '貼身防盜腰包',
-          '鋼絲密碼鎖（長途火車鎖大喼於行李架）',
-          'AirTag 放寄艙行李內',
-          'A4 尺寸以下輕便細袋（球場禁背囊）',
-          '輕便外置充電器（確保有電開 NFC 波飛）'
-        ]
+        title: '🔒 證件、防盜 & 睇波安檢',
+        items: ['實體護照正本（入境 / 賭場 / 球場必帶）', '實體學生證 / ISIC + 旅遊保險副本', '手機防盜掛繩（巴黎 / 羅馬 / 倫敦）', '貼身防盜腰包', '鋼絲密碼鎖（火車鎖大喼）', 'AirTag 放寄艙行李內', 'A4 以下輕便細袋（球場禁背囊）', '輕便外置充電器（開 NFC 波飛）']
       },
       {
-        title: '📱 必裝 App 清單',
-        items: [
-          'UK ETA + Malaysia MDAC 網頁書籤',
-          'Qatar Airways / Etihad + Trip.com / Agoda',
-          'Trainline（英國火車）+ ÖBB（中歐火車）',
-          'Bounce（曼徹斯特寄存行李）',
-          'Google Maps + Citymapper + Uber + Bolt',
-          'SCB + HSBC HK + Ether.fi + AlipayHK',
-          'Apple Wallet / Google Wallet（收 NFC 波飛）'
-        ]
+        title: '📱 必裝 App',
+        items: ['UK ETA + MDAC 書籤', 'Qatar Airways / Etihad + Trip / Agoda', 'Trainline + ÖBB + Bounce', 'Google Maps + Citymapper + Uber + Bolt', 'SCB + HSBC HK + Ether.fi + AlipayHK', 'Apple Wallet / Google Wallet（NFC 波飛）']
       }
     ];
 
-    // ---------- Countdown ----------
-    function updateCountdown() {
-      const target = new Date('2027-01-10T00:00:00+08:00').getTime();
-      const now = Date.now();
-      const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    // Countdown
+    (function () {
+      const diff = Math.ceil((new Date('2027-01-10T00:00:00+08:00').getTime() - Date.now()) / 86400000);
       const el = document.getElementById('countdown-badge');
-      if (diffDays > 0) el.textContent = `倒數 ${diffDays} 日出發`;
-      else if (diffDays === 0) el.textContent = '今日出發！';
-      else el.textContent = '旅程進行中 / 已完成';
-    }
-    updateCountdown();
+      el.textContent = diff > 0 ? `倒數 ${diff} 日出發` : diff === 0 ? '今日出發！' : '旅程進行中';
+    })();
 
-    // ---------- Tabs ----------
+    // FX Converter
+    function updateFx() {
+      const amt = parseFloat(document.getElementById('fx-amt').value) || 0;
+      const cur = document.getElementById('fx-cur').value;
+      const hkd = amt * (FX_RATES[cur] || 1);
+      document.getElementById('fx-out').textContent = `HK$${hkd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+    document.getElementById('fx-amt').addEventListener('input', updateFx);
+    document.getElementById('fx-cur').addEventListener('change', updateFx);
+    updateFx();
+
+    // Tabs
     const tabBtns = document.querySelectorAll('.tab-btn');
     const panels = document.querySelectorAll('[data-panel]');
     function switchTab(name) {
@@ -738,9 +664,7 @@ Booking Reference: [你的訂單編號]</pre>
         b.classList.toggle('tab-active', active);
         b.classList.toggle('tab-idle', !active);
       });
-      panels.forEach(p => {
-        p.classList.toggle('hidden', p.dataset.panel !== name);
-      });
+      panels.forEach(p => p.classList.toggle('hidden', p.dataset.panel !== name));
       localStorage.setItem('eu2027_tab', name);
     }
     tabBtns.forEach(btn => btn.addEventListener('click', () => {
@@ -749,41 +673,31 @@ Booking Reference: [你的訂單編號]</pre>
       switchTab(btn.dataset.tab);
     }));
 
-    // ---------- Render Cities ----------
-    const cityPills = document.getElementById('city-pills');
-    const cityCards = document.getElementById('city-cards');
+    // Cities
     let activeCityFilter = 'all';
-
     function renderCityPills() {
-      const allBtn = `<button data-city="all" class="city-pill ${activeCityFilter==='all'?'tab-active':'tab-idle'} rounded-full border px-2.5 py-1 text-xs font-medium">全部城市</button>`;
-      const btns = CITIES.map(c =>
-        `<button data-city="${c.id}" class="city-pill ${activeCityFilter===c.id?'tab-active':'tab-idle'} rounded-full border px-2.5 py-1 text-xs font-medium">${c.flag} ${c.name}</button>`
-      ).join('');
-      cityPills.innerHTML = allBtn + btns;
-      cityPills.querySelectorAll('.city-pill').forEach(b => {
-        b.addEventListener('click', () => {
-          activeCityFilter = b.dataset.city;
-          renderCityPills();
-          renderCityCards();
-        });
-      });
+      const all = `<button data-city="all" class="city-pill ${activeCityFilter==='all'?'tab-active':'tab-idle'} rounded-full border px-2.5 py-1 text-xs font-medium">全部</button>`;
+      const btns = CITIES.map(c => `<button data-city="${c.id}" class="city-pill ${activeCityFilter===c.id?'tab-active':'tab-idle'} rounded-full border px-2.5 py-1 text-xs font-medium">${c.flag} ${c.name}</button>`).join('');
+      const el = document.getElementById('city-pills');
+      el.innerHTML = all + btns;
+      el.querySelectorAll('.city-pill').forEach(b => b.addEventListener('click', () => {
+        activeCityFilter = b.dataset.city;
+        renderCityPills();
+        renderCityCards();
+      }));
     }
-
     function renderCityCards() {
       const list = activeCityFilter === 'all' ? CITIES : CITIES.filter(c => c.id === activeCityFilter);
-      cityCards.innerHTML = list.map(c => `
+      document.getElementById('city-cards').innerHTML = list.map(c => `
         <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2 searchable">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold">${c.flag} ${c.name}</h3>
-              <div class="text-xs text-[var(--muted-foreground)]">${c.date} · ${c.nights}</div>
-            </div>
+          <div>
+            <h3 class="text-sm font-bold">${c.flag} ${c.name} <span class="text-xs font-normal text-[var(--muted-foreground)]">· ${c.date} (${c.nights})</span></h3>
           </div>
           <div class="text-xs space-y-1.5">
             <div><span class="font-semibold">🏨 住宿：</span>${c.stay}</div>
             <div><span class="font-semibold">🚆 交通：</span>${c.transit}</div>
-            <div><span class="font-semibold">⭐ 重點：</span>${c.must}</div>
-            <div class="rounded-lg bg-[var(--content)] p-2 text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">注意：</strong>${c.tips}</div>
+            <ul class="list-disc pl-4 space-y-0.5 text-[var(--foreground)]">${c.plan.map(p => `<li>${p}</li>`).join('')}</ul>
+            <div class="rounded-lg bg-[var(--content)] p-2 text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">貼士：</strong>${c.tips}</div>
           </div>
         </article>
       `).join('');
@@ -791,125 +705,85 @@ Booking Reference: [你的訂單編號]</pre>
     renderCityPills();
     renderCityCards();
 
-    // ---------- Interactive Checklists (localStorage) ----------
-    function loadChecks(key) {
-      try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; }
-    }
-    function saveChecks(key, obj) {
-      try { localStorage.setItem(key, JSON.stringify(obj)); } catch {}
-    }
+    // Checklists
+    const loadChecks = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } };
+    const saveChecks = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch {} };
 
     function renderPrep() {
       const state = loadChecks('eu2027_prep');
-      const container = document.getElementById('prep-list');
       let done = 0;
-      container.innerHTML = PREP_ITEMS.map(item => {
+      const el = document.getElementById('prep-list');
+      el.innerHTML = PREP_ITEMS.map(item => {
         const checked = !!state[item.id];
         if (checked) done++;
-        return `
-          <label class="flex items-start gap-2 rounded-lg bg-[var(--content)] px-2.5 py-2 cursor-pointer">
-            <input type="checkbox" data-prep="${item.id}" ${checked ? 'checked' : ''} class="mt-0.5 accent-[var(--primary)] shrink-0" />
-            <span class="${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${item.label}</span>
-          </label>
-        `;
+        return `<label class="flex items-start gap-2 rounded-lg bg-[var(--content)] px-2.5 py-2 cursor-pointer">
+          <input type="checkbox" data-prep="${item.id}" ${checked?'checked':''} class="mt-0.5 accent-[var(--primary)] shrink-0" />
+          <span class="${checked?'line-through text-[var(--muted-foreground)]':''}">${item.label}</span>
+        </label>`;
       }).join('');
       document.getElementById('prep-progress').textContent = `${done} / ${PREP_ITEMS.length}`;
-      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          const s = loadChecks('eu2027_prep');
-          s[cb.dataset.prep] = cb.checked;
-          saveChecks('eu2027_prep', s);
-          renderPrep();
-        });
-      });
+      el.querySelectorAll('input').forEach(cb => cb.addEventListener('change', () => {
+        const s = loadChecks('eu2027_prep'); s[cb.dataset.prep] = cb.checked; saveChecks('eu2027_prep', s); renderPrep();
+      }));
     }
     renderPrep();
 
     function renderPacking() {
       const state = loadChecks('eu2027_pack');
-      const container = document.getElementById('packing-groups');
       let total = 0, done = 0;
-      container.innerHTML = PACKING_GROUPS.map((g, gi) => `
+      const el = document.getElementById('packing-groups');
+      el.innerHTML = PACKING_GROUPS.map((g, gi) => `
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2 searchable">
           <h3 class="text-sm font-bold">${g.title}</h3>
           <div class="space-y-1.5 text-xs">
             ${g.items.map((label, ii) => {
-              const id = `p-${gi}-${ii}`;
-              total++;
-              const checked = !!state[id];
-              if (checked) done++;
-              return `
-                <label class="flex items-start gap-2 cursor-pointer py-0.5">
-                  <input type="checkbox" data-pack="${id}" ${checked ? 'checked' : ''} class="mt-0.5 accent-[var(--primary)] shrink-0" />
-                  <span class="${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${label}</span>
-                </label>
-              `;
+              const id = `p-${gi}-${ii}`; total++; const checked = !!state[id]; if (checked) done++;
+              return `<label class="flex items-start gap-2 cursor-pointer py-0.5">
+                <input type="checkbox" data-pack="${id}" ${checked?'checked':''} class="mt-0.5 accent-[var(--primary)] shrink-0" />
+                <span class="${checked?'line-through text-[var(--muted-foreground)]':''}">${label}</span>
+              </label>`;
             }).join('')}
           </div>
         </div>
       `).join('');
       document.getElementById('pack-progress').textContent = `${done} / ${total}`;
-      document.getElementById('pack-bar').style.width = total ? `${Math.round((done/total)*100)}%` : '0%';
-      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          const s = loadChecks('eu2027_pack');
-          s[cb.dataset.pack] = cb.checked;
-          saveChecks('eu2027_pack', s);
-          renderPacking();
-        });
-      });
+      document.getElementById('pack-bar').style.width = total ? `${Math.round(done/total*100)}%` : '0%';
+      el.querySelectorAll('input').forEach(cb => cb.addEventListener('change', () => {
+        const s = loadChecks('eu2027_pack'); s[cb.dataset.pack] = cb.checked; saveChecks('eu2027_pack', s); renderPacking();
+      }));
     }
     renderPacking();
+    document.getElementById('reset-packing').addEventListener('click', () => { saveChecks('eu2027_pack', {}); renderPacking(); });
 
-    document.getElementById('reset-packing').addEventListener('click', () => {
-      saveChecks('eu2027_pack', {});
-      renderPacking();
-    });
-
-    // ---------- Copy Luggage Template ----------
-    document.getElementById('copy-luggage-btn').addEventListener('click', async (e) => {
-      const text = document.getElementById('luggage-template').innerText;
+    // Copy luggage email
+    document.getElementById('copy-luggage-btn').addEventListener('click', async e => {
       try {
-        await navigator.clipboard.writeText(text);
-        e.target.textContent = '✅ 已複製！';
-        setTimeout(() => { e.target.textContent = '複製訊息'; }, 1800);
-      } catch {
-        e.target.textContent = '請手動選取複製';
-      }
+        await navigator.clipboard.writeText(document.getElementById('luggage-template').innerText);
+        e.target.textContent = '✅ 已複製';
+        setTimeout(() => { e.target.textContent = '複製'; }, 1800);
+      } catch { e.target.textContent = '請手動複製'; }
     });
 
-    // ---------- Global Quick Search ----------
+    // Global Search
     const searchInput = document.getElementById('global-search');
     const searchBanner = document.getElementById('search-banner');
-    const searchTermEl = document.getElementById('search-term');
-
     function applySearch(raw) {
       const q = raw.trim().toLowerCase();
       if (!q) {
         searchBanner.classList.add('hidden');
         document.querySelectorAll('.searchable').forEach(el => el.classList.remove('hidden'));
-        const saved = localStorage.getItem('eu2027_tab') || 'overview';
-        switchTab(saved);
+        switchTab(localStorage.getItem('eu2027_tab') || 'overview');
         return;
       }
       searchBanner.classList.remove('hidden');
-      searchTermEl.textContent = raw.trim();
+      document.getElementById('search-term').textContent = raw.trim();
       panels.forEach(p => p.classList.remove('hidden'));
-      document.querySelectorAll('.searchable').forEach(el => {
-        const hit = el.innerText.toLowerCase().includes(q);
-        el.classList.toggle('hidden', !hit);
-      });
+      document.querySelectorAll('.searchable').forEach(el => el.classList.toggle('hidden', !el.innerText.toLowerCase().includes(q)));
     }
+    searchInput.addEventListener('input', e => applySearch(e.target.value));
+    document.getElementById('clear-search').addEventListener('click', () => { searchInput.value = ''; applySearch(''); });
 
-    searchInput.addEventListener('input', (e) => applySearch(e.target.value));
-    document.getElementById('clear-search').addEventListener('click', () => {
-      searchInput.value = '';
-      applySearch('');
-    });
-
-    // Restore last tab
-    const initTab = localStorage.getItem('eu2027_tab') || 'overview';
-    switchTab(initTab);
+    switchTab(localStorage.getItem('eu2027_tab') || 'overview');
   </script>
 </body>
 </html>
