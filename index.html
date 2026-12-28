@@ -6,6 +6,41 @@
   <title>歐洲 2027 隨身旅遊手冊</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --foreground: #f1f5f9;
+        --card: #1e293b;
+        --content: #293548;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --link: #60a5fa;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .tab-active {
@@ -89,8 +124,8 @@
       <div class="rounded-xl border border-[var(--error)] bg-[var(--card)] p-3.5 space-y-1.5 searchable">
         <div class="text-sm font-bold text-[var(--error)]">⚠️ 出發前必須處理（重疊酒店／未鎖定項目）</div>
         <ul class="text-xs space-y-1 list-disc pl-4">
-          <li><strong>巴黎（1/12–16）：</strong>如仍有舊 Agoda 單，<strong>12月29日前</strong> 取消（保留 Trip `Adagio Paris Montrouge`）。</li>
-          <li><strong>羅馬（1/16–19）：</strong>目前雙重預訂（Trip 死線 <strong>9/1</strong> / Agoda 死線 <strong>10/1</strong>）→ 保留 `The Hive Hotel`，取消另一間。</li>
+          <li><strong>巴黎（1/12–16）：</strong>如仍有舊 Agoda 單，<strong>12月29日前</strong> 取消（保留 Trip <code>Adagio Paris Montrouge</code>）。</li>
+          <li><strong>羅馬（1/16–19）：</strong>目前雙重預訂（Trip 死線 <strong>9/1</strong> / Agoda 死線 <strong>10/1</strong>）→ 保留 <code>The Hive Hotel</code>，取消另一間。</li>
           <li><strong>曼徹斯特第二段（1/24–25 只住 1 晚）：</strong>原 Agoda（1/23–25）須於 <strong>1/19 前</strong> 取消，改訂「約克 1/23–24」＋「曼城 1/24–25」。</li>
           <li><strong>倫敦（1/25–28）：</strong>目前雙重預訂（Agoda 死線 <strong>9/1</strong> / Trip Paid 死線 <strong>24/1</strong>）→ 二留一。</li>
           <li><strong>未買必搶：</strong>曼聯雙紅會（1/24）、拜仁場（1/20）、羅浮宮（1/14）、鬥獸場（1/17）、梵蒂岡（1/18）、英國及 ÖBB 火車。</li>
@@ -271,7 +306,7 @@
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
           <h3 class="text-sm font-bold">航班重點（2 件寄艙行李）</h3>
           <ul class="text-xs space-y-1.5 list-disc pl-4">
-            <li><strong>1/12 去程：</strong>Qatar `KUL 02:00 → DOH 04:45 → 08:10 → CDG 13:15`（約 HK$5,116）。</li>
+            <li><strong>1/12 去程：</strong>Qatar <code>KUL 02:00 → DOH 04:45 → 08:10 → CDG 13:15</code>（約 HK$5,116）。</li>
             <li><strong>1/16：</strong>巴黎 ORY/CDG → 羅馬 FCO（避開 Beauvais BVA；預計 ~16:00）。</li>
             <li><strong>1/19：</strong>羅馬 → 曼徹斯特 MAN（easyJet 等，記得加購 2×20kg）。</li>
             <li><strong>1/28：</strong>倫敦 → 布達佩斯 BUD（優先揀 Gatwick LGW）。</li>
@@ -392,49 +427,70 @@ Booking Reference: [訂單編號]</pre>
           <span class="text-xs text-[var(--muted-foreground)]">歐盟退稅約 9 折；英國無退稅</span>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[580px]">
+          <table class="w-full text-xs text-left border-collapse min-w-[680px]">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th class="py-1.5 pr-3">品牌 / 代表單品</th>
                 <th class="py-1.5 pr-3">歐洲約價 (HK$)</th>
                 <th class="py-1.5 pr-3">香港參考價 (HK$)</th>
+                <th class="py-1.5 pr-3">建議城市</th>
                 <th class="py-1.5">抵買度 / 建議</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--border)]">
-              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">街頭潮牌 / 機能</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Stüssy（Tee / 衛衣 / 帽）</td><td class="py-1.5 pr-3">$420–500 / $1,170–1,420 / $380–460</td><td class="py-1.5 pr-3">$450–550 / $1,300–1,600 / $420–500</td><td class="py-1.5 text-[var(--success)]">退稅平 10–15%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Supreme（Tee / 衛衣 / Cap）</td><td class="py-1.5 pr-3">$370–450 / $1,320–1,570 / $400–485</td><td class="py-1.5 pr-3">無專門店（水貨貴 30–80%）</td><td class="py-1.5 text-[var(--success)]">巴黎/倫敦原價必買</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Palace（Tee / 衛衣 / 外套）</td><td class="py-1.5 pr-3">$400–500 / $1,200–1,500 / $1,500–2,500</td><td class="py-1.5 pr-3">無專門店（水貨貴 25–60%）</td><td class="py-1.5 text-[var(--success)]">倫敦必買</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Represent（重磅 Tee / 衛衣 / 褲）</td><td class="py-1.5 pr-3">$750–1,100 / $1,500–1,950 / $1,200–1,600</td><td class="py-1.5 pr-3">$900–1,250 / $1,750–2,300 / $1,400–1,850</td><td class="py-1.5">英國買款最齊（平 10–15%）</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Carhartt WIP（工裝褲 / 褸 / 冷帽）</td><td class="py-1.5 pr-3">$840–1,050 / $1,840–2,175 / $210–250</td><td class="py-1.5 pr-3">$999–1,299 / $2,399–2,899 / $299–359</td><td class="py-1.5 text-[var(--success)]">平約 20–30%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Stone Island / C.P.（衛衣 / 褸）</td><td class="py-1.5 pr-3">$2,175–3,180 / $4,600–7,940+</td><td class="py-1.5 pr-3">$2,900–4,200 / $6,000–10,500+</td><td class="py-1.5 text-[var(--success)]">超抵！退稅平 25–35%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Salomon（XT-6 / ACS Pro）</td><td class="py-1.5 pr-3">$1,505–1,670</td><td class="py-1.5 pr-3">$1,690–1,890</td><td class="py-1.5 text-[var(--success)]">巴黎減價/退稅平 15–25%</td></tr>
+              <tr class="bg-[var(--content)] font-semibold"><td colspan="5" class="py-1 px-2">街頭潮牌 / 機能 / Y2K</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Bershka / Pull&Bear（Y2K 衛衣 / 闊褲）</td><td class="py-1.5 pr-3">$170–380（減價更平）</td><td class="py-1.5 pr-3">$299–599</td><td class="py-1.5 pr-3">巴黎 / 羅馬</td><td class="py-1.5 text-[var(--success)]">平價首選，Soldes 平 30–50%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Weekday（闊牛仔 / 衛衣 / 基礎款）</td><td class="py-1.5 pr-3">$335–585</td><td class="py-1.5 pr-3">無專櫃（網購 $450–750）</td><td class="py-1.5 pr-3">巴黎 / 倫敦 / 維也納</td><td class="py-1.5 text-[var(--success)]">平價神牌，Y2K 版型靚</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Dickies（874 工裝褲 / 衛衣）</td><td class="py-1.5 pr-3">$460–630</td><td class="py-1.5 pr-3">$650–899</td><td class="py-1.5 pr-3">倫敦 / 巴黎</td><td class="py-1.5 text-[var(--success)]">平 Carhartt 一半，減價更平</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Zara / H&M 男裝（Studio / 厚磅）</td><td class="py-1.5 pr-3">$250–670</td><td class="py-1.5 pr-3">$399–899</td><td class="py-1.5 pr-3">巴黎 / 羅馬</td><td class="py-1.5 text-[var(--success)]">羅馬旗艦款齊＋退稅減價</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Arte Antwerp / Daily Paper（Tee / 衛衣）</td><td class="py-1.5 pr-3">$500–670 / $840–1,090</td><td class="py-1.5 pr-3">水貨 $1,100–1,400</td><td class="py-1.5 pr-3">巴黎（瑪黑區）</td><td class="py-1.5">比 Stüssy 易買＋退稅</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Stüssy（Tee / 衛衣 / 帽）</td><td class="py-1.5 pr-3">$420–500 / $1,170–1,420 / $380–460</td><td class="py-1.5 pr-3">$450–550 / $1,300–1,600 / $420–500</td><td class="py-1.5 pr-3">巴黎 / 倫敦</td><td class="py-1.5 text-[var(--success)]">巴黎退稅平 10–15%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Supreme（Tee / 衛衣 / Cap）</td><td class="py-1.5 pr-3">$370–450 / $1,320–1,570 / $400–485</td><td class="py-1.5 pr-3">無專門店（水貨貴 30–80%）</td><td class="py-1.5 pr-3">巴黎 / 倫敦</td><td class="py-1.5 text-[var(--success)]">原價必買</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Palace（Tee / 衛衣 / 外套）</td><td class="py-1.5 pr-3">$400–500 / $1,200–1,500 / $1,500–2,500</td><td class="py-1.5 pr-3">無專門店（水貨貴 25–60%）</td><td class="py-1.5 pr-3">倫敦（Soho）</td><td class="py-1.5 text-[var(--success)]">倫敦主場必買</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Represent（重磅 Tee / 衛衣 / 褲）</td><td class="py-1.5 pr-3">$750–1,100 / $1,500–1,950 / $1,200–1,600</td><td class="py-1.5 pr-3">$900–1,250 / $1,750–2,300 / $1,400–1,850</td><td class="py-1.5 pr-3">曼徹斯特 / 倫敦</td><td class="py-1.5">英國買款最齊（平 10–15%）</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Carhartt WIP（工裝褲 / 褸 / 冷帽）</td><td class="py-1.5 pr-3">$840–1,050 / $1,840–2,175 / $210–250</td><td class="py-1.5 pr-3">$999–1,299 / $2,399–2,899 / $299–359</td><td class="py-1.5 pr-3">巴黎 / 倫敦 / 曼城</td><td class="py-1.5 text-[var(--success)]">平約 20–30%（巴黎可退稅）</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Stone Island / C.P.（衛衣 / 褸）</td><td class="py-1.5 pr-3">$2,175–3,180 / $4,600–7,940+</td><td class="py-1.5 pr-3">$2,900–4,200 / $6,000–10,500+</td><td class="py-1.5 pr-3">羅馬 / 巴黎</td><td class="py-1.5 text-[var(--success)]">超抵！退稅平 25–35%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Salomon（XT-6 / ACS Pro）</td><td class="py-1.5 pr-3">$1,505–1,670</td><td class="py-1.5 pr-3">$1,690–1,890</td><td class="py-1.5 pr-3">巴黎 / 倫敦</td><td class="py-1.5 text-[var(--success)]">巴黎減價/退稅平 15–25%</td></tr>
 
-              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">極簡時裝 / 針織</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Acne Studios（Mohair 頸巾）</td><td class="py-1.5 pr-3">$1,920–2,340（退稅 ~$1,710–2,080）</td><td class="py-1.5 pr-3">$2,500–3,000</td><td class="py-1.5 text-[var(--success)]">超抵！慳 $500–900</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Acne Studios（衛衣 / 牛仔褲）</td><td class="py-1.5 pr-3">$3,010–3,510 / $2,840–3,760</td><td class="py-1.5 pr-3">$3,600–4,300 / $3,500–4,600</td><td class="py-1.5 text-[var(--success)]">平約 20–25%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Our Legacy（恤衫 / 開衫 / 靴）</td><td class="py-1.5 pr-3">$1,840–2,425 / $3,180–4,350 / $3,760–5,435</td><td class="py-1.5 pr-3">$2,300–3,000 / $4,000–5,400 / $4,600–6,800</td><td class="py-1.5 text-[var(--success)]">平 20–25%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">AMI / Maison Kitsuné（Tee / 冷衫）</td><td class="py-1.5 pr-3">$920–1,255 / $2,340–3,510</td><td class="py-1.5 pr-3">$1,200–1,600 / $3,100–4,600</td><td class="py-1.5 text-[var(--success)]">法國主場平 25–30%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">A.P.C.（Tote / 牛仔褲 / 小皮袋）</td><td class="py-1.5 pr-3">$920–1,170 / $1,505–1,840 / $2,930–4,600</td><td class="py-1.5 pr-3">$1,250–1,550 / $1,900–2,400 / $3,800–5,900</td><td class="py-1.5 text-[var(--success)]">平 25–30%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">COS / Arket（冷衫 / 大褸）</td><td class="py-1.5 pr-3">$670–1,090 / $1,590–2,425</td><td class="py-1.5 pr-3">$890–1,390 / $2,190–3,290（Arket HK無）</td><td class="py-1.5 text-[var(--success)]">高 CP，平約 25%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">蘇格蘭羊絨頸巾（愛丁堡）</td><td class="py-1.5 pr-3">$1,300–1,850</td><td class="py-1.5 pr-3">同級香港約 $2,000–2,800</td><td class="py-1.5 text-[var(--success)]">愛丁堡必買</td></tr>
+              <tr class="bg-[var(--content)] font-semibold"><td colspan="5" class="py-1 px-2">極簡時裝 / 針織</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">& Other Stories（針織 / 圍巾 / 配飾）</td><td class="py-1.5 pr-3">$250–750</td><td class="py-1.5 pr-3">無專櫃（代購偏貴）</td><td class="py-1.5 pr-3">巴黎 / 倫敦 / 維也納</td><td class="py-1.5 text-[var(--success)]">北歐平價高 CP 替代</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Mango / Massimo Dutti（羊毛大褸 / 冷衫）</td><td class="py-1.5 pr-3">$585–1,670</td><td class="py-1.5 pr-3">$899–2,499</td><td class="py-1.5 pr-3">巴黎 / 羅馬</td><td class="py-1.5 text-[var(--success)]">平價極簡，退稅平 25–30%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">M&S（100% 羊絨冷衫）</td><td class="py-1.5 pr-3">$850–1,050</td><td class="py-1.5 pr-3">$1,300–1,800</td><td class="py-1.5 pr-3">倫敦 / 曼城 / 愛丁堡</td><td class="py-1.5 text-[var(--success)]">英國平價羊絨高 CP</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Samsøe Samsøe（北歐針織 / 頸巾 / 外套）</td><td class="py-1.5 pr-3">$670–1,505（退稅 ~$595–1,340）</td><td class="py-1.5 pr-3">$990–2,200</td><td class="py-1.5 pr-3">巴黎 / 倫敦</td><td class="py-1.5 text-[var(--success)]">平價版 Acne Studios</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">COS / Arket（冷衫 / 大褸）</td><td class="py-1.5 pr-3">$670–1,090 / $1,590–2,425</td><td class="py-1.5 pr-3">$890–1,390 / $2,190–3,290（Arket HK無）</td><td class="py-1.5 pr-3">巴黎 / 倫敦 / 維也納</td><td class="py-1.5 text-[var(--success)]">高 CP，平約 25%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">A.P.C.（Tote / 牛仔褲 / 小皮袋）</td><td class="py-1.5 pr-3">$920–1,170 / $1,505–1,840 / $2,930–4,600</td><td class="py-1.5 pr-3">$1,250–1,550 / $1,900–2,400 / $3,800–5,900</td><td class="py-1.5 pr-3">巴黎</td><td class="py-1.5 text-[var(--success)]">法國主場平 25–30%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">AMI / Maison Kitsuné（Tee / 冷衫）</td><td class="py-1.5 pr-3">$920–1,255 / $2,340–3,510</td><td class="py-1.5 pr-3">$1,200–1,600 / $3,100–4,600</td><td class="py-1.5 pr-3">巴黎</td><td class="py-1.5 text-[var(--success)]">法國主場平 25–30%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">蘇格蘭羊絨頸巾（Johnstons / Brora）</td><td class="py-1.5 pr-3">$1,300–1,850</td><td class="py-1.5 pr-3">同級香港約 $2,000–2,800</td><td class="py-1.5 pr-3">愛丁堡</td><td class="py-1.5 text-[var(--success)]">愛丁堡必買</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Acne Studios（Mohair 頸巾）</td><td class="py-1.5 pr-3">$1,920–2,340（退稅 ~$1,710–2,080）</td><td class="py-1.5 pr-3">$2,500–3,000</td><td class="py-1.5 pr-3">巴黎（最抵）/ 曼城</td><td class="py-1.5 text-[var(--success)]">超抵！慳 $500–900</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Acne Studios（衛衣 / 牛仔褲）</td><td class="py-1.5 pr-3">$3,010–3,510 / $2,840–3,760</td><td class="py-1.5 pr-3">$3,600–4,300 / $3,500–4,600</td><td class="py-1.5 pr-3">巴黎</td><td class="py-1.5 text-[var(--success)]">平約 20–25%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Our Legacy（恤衫 / 開衫 / 靴）</td><td class="py-1.5 pr-3">$1,840–2,425 / $3,180–4,350 / $3,760–5,435</td><td class="py-1.5 pr-3">$2,300–3,000 / $4,000–5,400 / $4,600–6,800</td><td class="py-1.5 pr-3">巴黎 / 倫敦</td><td class="py-1.5 text-[var(--success)]">平 20–25%</td></tr>
 
-              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">銀飾 / 眼鏡 / 潮流配件</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Chrome Hearts（925 銀戒 / 吊墜 / 衛衣）</td><td class="py-1.5 pr-3">$3,760–6,270+ / $4,180–7,525+ / $6,270–9,200+</td><td class="py-1.5 pr-3">極缺貨；二手炒高 1.5–2 倍</td><td class="py-1.5 text-[var(--success)]">撞到現貨即買</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Gentle Monster（太陽眼鏡）</td><td class="py-1.5 pr-3">$2,005–2,675（退稅 ~$1,785–2,380）</td><td class="py-1.5 pr-3">$2,050–2,380（溥儀）</td><td class="py-1.5">巴黎新旗艦款齊</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">The Great Frog（倫敦銀戒）</td><td class="py-1.5 pr-3">$2,000–3,600</td><td class="py-1.5 pr-3">無專門店</td><td class="py-1.5">倫敦 Soho 獨有</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Vivienne Westwood（土星頸鏈）</td><td class="py-1.5 pr-3">$1,200–1,900</td><td class="py-1.5 pr-3">$1,600–2,600</td><td class="py-1.5 text-[var(--success)]">英國買平 20–30%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Freitag（蘇黎世郵差袋 / 銀包）</td><td class="py-1.5 pr-3">$1,350–2,340 / $405–810</td><td class="py-1.5 pr-3">$1,600–2,700 / $500–950</td><td class="py-1.5">總部揀獨一無二配色</td></tr>
+              <tr class="bg-[var(--content)] font-semibold"><td colspan="5" class="py-1 px-2">銀飾 / 眼鏡 / 潮流配件</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">COS / Weekday 配件（銀飾 / 皮帶 / 眼鏡）</td><td class="py-1.5 pr-3">$170–500</td><td class="py-1.5 pr-3">$250–690</td><td class="py-1.5 pr-3">巴黎 / 倫敦 / 維也納</td><td class="py-1.5 text-[var(--success)]">超平價襯搭神器</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Izipizi（太陽眼鏡 / 防藍光）</td><td class="py-1.5 pr-3">$335–460</td><td class="py-1.5 pr-3">$490–650</td><td class="py-1.5 pr-3">巴黎</td><td class="py-1.5 text-[var(--success)]">法式平價，做手信抵</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Vitaly / Serge DeNimes（鋼 / 925 銀戒鏈）</td><td class="py-1.5 pr-3">$450–1,000</td><td class="py-1.5 pr-3">無專櫃（網購 $650–1,300）</td><td class="py-1.5 pr-3">倫敦（Soho / Selfridges）</td><td class="py-1.5 text-[var(--success)]">平價暗黑銀飾替代 CH</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Rains / Eastpak（防水背囊 / 郵差袋）</td><td class="py-1.5 pr-3">$420–920</td><td class="py-1.5 pr-3">$650–1,350</td><td class="py-1.5 pr-3">巴黎 / 倫敦</td><td class="py-1.5 text-[var(--success)]">平價防水機能袋</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Ray-Ban（經典太陽眼鏡）</td><td class="py-1.5 pr-3">$1,170–1,505（退稅 ~$1,040–1,340）</td><td class="py-1.5 pr-3">$1,550–1,950</td><td class="py-1.5 pr-3">羅馬（主場）/ 巴黎</td><td class="py-1.5 text-[var(--success)]">平約 25–30%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Vivienne Westwood（土星頸鏈）</td><td class="py-1.5 pr-3">$1,200–1,900</td><td class="py-1.5 pr-3">$1,600–2,600</td><td class="py-1.5 pr-3">倫敦 / 曼城</td><td class="py-1.5 text-[var(--success)]">英國買平 20–30%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Freitag（郵差袋 / 銀包）</td><td class="py-1.5 pr-3">$1,350–2,340 / $405–810</td><td class="py-1.5 pr-3">$1,600–2,700 / $500–950</td><td class="py-1.5 pr-3">蘇黎世（貨櫃總部）</td><td class="py-1.5">揀獨一無二配色</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">The Great Frog（倫敦銀戒）</td><td class="py-1.5 pr-3">$2,000–3,600</td><td class="py-1.5 pr-3">無專門店</td><td class="py-1.5 pr-3">倫敦（Soho）</td><td class="py-1.5">英國獨有手工銀飾</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Gentle Monster（太陽眼鏡）</td><td class="py-1.5 pr-3">$2,005–2,675（退稅 ~$1,785–2,380）</td><td class="py-1.5 pr-3">$2,050–2,380（溥儀）</td><td class="py-1.5 pr-3">巴黎（瑪黑旗艦）</td><td class="py-1.5">新旗艦款齊＋退稅</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Chrome Hearts（925 銀戒 / 吊墜 / 衛衣）</td><td class="py-1.5 pr-3">$3,760–6,270+ / $4,180–7,525+ / $6,270–9,200+</td><td class="py-1.5 pr-3">極缺貨；二手炒高 1.5–2 倍</td><td class="py-1.5 pr-3">倫敦 Selfridges（免預約）/ 巴黎、曼城（需預約）</td><td class="py-1.5 text-[var(--success)]">撞到現貨即買</td></tr>
 
-              <tr class="bg-[var(--content)] font-semibold"><td colspan="4" class="py-1 px-2">香水 & 沙龍香氛</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Zara（Jo Malone 聯乘 90–100ml）</td><td class="py-1.5 pr-3">$210–295</td><td class="py-1.5 pr-3">$359–399</td><td class="py-1.5 text-[var(--success)]">平約 $100–150</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Buly 1803（水性香水 / 潤唇膏）</td><td class="py-1.5 pr-3">$1,170–1,465 / $335–400</td><td class="py-1.5 pr-3">$1,450–1,750 / $400–450</td><td class="py-1.5 text-[var(--success)]">平 20% + 免費刻字</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Diptyque（EDP 75ml，Orphéon）</td><td class="py-1.5 pr-3">$1,505–1,755（退稅 ~$1,340–1,560）</td><td class="py-1.5 pr-3">專櫃 $1,650–1,780（水貨 $1,288–1,480）</td><td class="py-1.5">退稅後略平</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Byredo / Le Labo（100ml）</td><td class="py-1.5 pr-3">$2,005–2,590（退稅 ~$1,785–2,305）</td><td class="py-1.5 pr-3">$2,250–2,900</td><td class="py-1.5 text-[var(--success)]">歐盟退稅平 $300–600</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Santa Maria Novella（50–100ml）</td><td class="py-1.5 pr-3">$795–1,255</td><td class="py-1.5 pr-3">$1,100–1,650</td><td class="py-1.5 text-[var(--success)]">羅馬平 25–30%</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Penhaligon's（經典 / 獸首）</td><td class="py-1.5 pr-3">$1,650–1,850 / $2,450–2,650</td><td class="py-1.5 pr-3">$1,850–2,100 / $2,650–2,950</td><td class="py-1.5">英國買平 $200–300</td></tr>
-              <tr><td class="py-1.5 pr-3 font-medium">Chanel / Hermès（香水 / 絲巾銀包）</td><td class="py-1.5 pr-3">$1,090–1,545 / $3,760–9,200+</td><td class="py-1.5 pr-3">$1,300–1,850 / $4,600–11,500+</td><td class="py-1.5 text-[var(--success)]">巴黎買＋退稅平 20–25%</td></tr>
+              <tr class="bg-[var(--content)] font-semibold"><td colspan="5" class="py-1 px-2">香水 & 沙龍香氛</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Adopt' Parfums（法國隨身香 30ml / 100ml）</td><td class="py-1.5 pr-3">$100–250</td><td class="py-1.5 pr-3">無專櫃</td><td class="py-1.5 pr-3">巴黎 / 維也納</td><td class="py-1.5 text-[var(--success)]">超平價補噴神器</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Rituals（身體噴霧 / 家居香薰 / 護手霜）</td><td class="py-1.5 pr-3">$85–335</td><td class="py-1.5 pr-3">$150–490</td><td class="py-1.5 pr-3">巴黎 / 維也納 / 蘇黎世</td><td class="py-1.5 text-[var(--success)]">巴黎買平 30–40%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">L'Occitane / Nuxe（潤手霜 / 護理油 / 香水）</td><td class="py-1.5 pr-3">$75–380</td><td class="py-1.5 pr-3">$110–550</td><td class="py-1.5 pr-3">巴黎（Citypharma 藥妝）</td><td class="py-1.5 text-[var(--success)]">平約 30–45%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Zara（Jo Malone 聯乘 90–100ml）</td><td class="py-1.5 pr-3">$210–295</td><td class="py-1.5 pr-3">$359–399</td><td class="py-1.5 pr-3">巴黎 / 羅馬</td><td class="py-1.5 text-[var(--success)]">平約 $100–150</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">& Other Stories 香水（50ml）</td><td class="py-1.5 pr-3">$250–350</td><td class="py-1.5 pr-3">無專櫃</td><td class="py-1.5 pr-3">巴黎 / 倫敦</td><td class="py-1.5 text-[var(--success)]">高 CP 北歐日常香</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Fragonard（百年平價沙龍 100ml）</td><td class="py-1.5 pr-3">$420–670（退稅 ~$375–595）</td><td class="py-1.5 pr-3">無專櫃</td><td class="py-1.5 pr-3">巴黎</td><td class="py-1.5 text-[var(--success)]">平價法香送禮自用抵</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Essential Parfums（100ml，Bois Impérial）</td><td class="py-1.5 pr-3">$750–840（退稅 ~$670–750）</td><td class="py-1.5 pr-3">$1,050–1,280</td><td class="py-1.5 pr-3">巴黎</td><td class="py-1.5 text-[var(--success)]">沙龍平替之王，留香勁</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Santa Maria Novella（50–100ml）</td><td class="py-1.5 pr-3">$795–1,255</td><td class="py-1.5 pr-3">$1,100–1,650</td><td class="py-1.5 pr-3">羅馬</td><td class="py-1.5 text-[var(--success)]">羅馬主場平 25–30%</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Buly 1803（水性香水 / 潤唇膏）</td><td class="py-1.5 pr-3">$1,170–1,465 / $335–400</td><td class="py-1.5 pr-3">$1,450–1,750 / $400–450</td><td class="py-1.5 pr-3">巴黎</td><td class="py-1.5 text-[var(--success)]">平 20% + 免費刻字</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Diptyque（EDP 75ml，Orphéon）</td><td class="py-1.5 pr-3">$1,505–1,755（退稅 ~$1,340–1,560）</td><td class="py-1.5 pr-3">專櫃 $1,650–1,780（水貨 $1,288–1,480）</td><td class="py-1.5 pr-3">巴黎</td><td class="py-1.5">退稅後略平</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Penhaligon's（經典 / 獸首）</td><td class="py-1.5 pr-3">$1,650–1,850 / $2,450–2,650</td><td class="py-1.5 pr-3">$1,850–2,100 / $2,650–2,950</td><td class="py-1.5 pr-3">倫敦 / 愛丁堡</td><td class="py-1.5">英國買平 $200–300</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Byredo / Le Labo（100ml）</td><td class="py-1.5 pr-3">$2,005–2,590（退稅 ~$1,785–2,305）</td><td class="py-1.5 pr-3">$2,250–2,900</td><td class="py-1.5 pr-3">巴黎</td><td class="py-1.5 text-[var(--success)]">歐盟退稅平 $300–600</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Chanel / Hermès（香水 / 絲巾銀包）</td><td class="py-1.5 pr-3">$1,090–1,545 / $3,760–9,200+</td><td class="py-1.5 pr-3">$1,300–1,850 / $4,600–11,500+</td><td class="py-1.5 pr-3">巴黎</td><td class="py-1.5 text-[var(--success)]">巴黎買＋退稅平 20–25%</td></tr>
             </tbody>
           </table>
         </div>
