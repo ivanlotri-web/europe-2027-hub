@@ -1,0 +1,65 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection users/{userId}/checklists/{listId} (listId: 'prep' | 'pack')
+//   - ownerId: string (required, immutable, must equal userId and request.auth.uid)
+//   - items: map (required, map of checklist itemId -> boolean, size <= 150)
+//   - updatedAt: timestamp (required)
+//
+// Access Matrix:
+// users/{userId}/checklists/{listId}
+//   - get, list: owner only (request.auth.uid == userId)
+//   - create: owner only, listId in ['prep', 'pack'], ownerId == request.auth.uid, valid schema
+//   - update: owner only, listId in ['prep', 'pack'], ownerId immutable, valid schema
+//   - delete: owner only
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidListId(listId) {
+      return listId in ['prep', 'pack'];
+    }
+
+    function isValidChecklist(data, userId) {
+      return hasRequiredFields(['ownerId', 'items', 'updatedAt'])
+        && hasOnlyAllowedFields(['ownerId', 'items', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.items is map
+        && data.items.size() <= 150
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/checklists/{listId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && isValidListId(listId)
+        && isValidChecklist(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidListId(listId)
+        && areImmutableFieldsUnchanged(['ownerId'])
+        && isValidChecklist(request.resource.data, userId);
+      allow delete: if isOwner(userId);
+    }
+  }
+}

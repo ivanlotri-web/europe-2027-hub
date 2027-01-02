@@ -134,9 +134,12 @@
 
       <!-- Pre-departure Interactive Checklist -->
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5 searchable">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-bold">出發前 Checklist（自動儲存剔選）</h2>
-          <span id="prep-progress" class="text-xs text-[var(--muted-foreground)] tabular-nums">0 / 0</span>
+          <div class="flex items-center gap-2">
+            <button data-cloud-auth-btn class="rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--card)] transition">☁️ 登入同步</button>
+            <span id="prep-progress" class="text-xs text-[var(--muted-foreground)] tabular-nums">0 / 0</span>
+          </div>
         </div>
         <div id="prep-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs"></div>
       </div>
@@ -529,11 +532,15 @@ Booking Reference: [訂單編號]</pre>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold">冬季歐洲＋睇波執喼清單（自動記住剔選）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">已完成 <span id="pack-progress" class="font-semibold text-[var(--foreground)] tabular-nums">0 / 0</span> 項</p>
+            <h2 class="text-sm font-bold">冬季歐洲＋睇波執喼清單（自動跨裝置同步）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">已完成 <span id="pack-progress" class="font-semibold text-[var(--foreground)] tabular-nums">0 / 0</span> 項 · <span id="cloud-sync-status">本機暫存（登入 Google 開啟同步）</span></p>
           </div>
-          <button id="reset-packing" class="rounded-lg border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">重設</button>
+          <div class="flex items-center gap-2">
+            <button data-cloud-auth-btn class="rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--card)] transition">☁️ 登入同步</button>
+            <button id="reset-packing" class="rounded-lg border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">重設</button>
+          </div>
         </div>
+        <div id="cloud-sync-error" role="alert" class="hidden rounded-lg bg-[var(--content)] border border-[var(--error)] px-2.5 py-1.5 text-xs text-[var(--error)]"></div>
         <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden">
           <div id="pack-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
         </div>
@@ -776,9 +783,15 @@ Booking Reference: [訂單編號]</pre>
     renderCityPills();
     renderCityCards();
 
-    // Checklists
+    // Checklists (localStorage fallback + optional Firebase real-time sync)
     const loadChecks = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } };
-    const saveChecks = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch {} };
+    const saveChecks = (k, o, fromRemote = false) => {
+      try { localStorage.setItem(k, JSON.stringify(o)); } catch {}
+      if (!fromRemote && window.eu2027Sync && typeof window.eu2027Sync.push === 'function') {
+        const listId = k === 'eu2027_prep' ? 'prep' : (k === 'eu2027_pack' ? 'pack' : null);
+        if (listId) window.eu2027Sync.push(listId, o);
+      }
+    };
 
     function renderPrep() {
       const state = loadChecks('eu2027_prep');
@@ -825,6 +838,14 @@ Booking Reference: [訂單編號]</pre>
     }
     renderPacking();
     document.getElementById('reset-packing').addEventListener('click', () => { saveChecks('eu2027_pack', {}); renderPacking(); });
+    window.eu2027ChecklistBridge = {
+      load: loadChecks,
+      applyRemote(listId, items) {
+        const key = listId === 'prep' ? 'eu2027_prep' : 'eu2027_pack';
+        saveChecks(key, items || {}, true);
+        if (listId === 'prep') renderPrep(); else renderPacking();
+      }
+    };
 
     // Copy luggage email
     document.getElementById('copy-luggage-btn').addEventListener('click', async e => {
@@ -855,6 +876,177 @@ Booking Reference: [訂單編號]</pre>
     document.getElementById('clear-search').addEventListener('click', () => { searchInput.value = ''; applySearch(''); });
 
     switchTab(localStorage.getItem('eu2027_tab') || 'overview');
+  </script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, doc, onSnapshot, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyAd1X996Ewi0174x1SrLPfgL3yPzYx0LgA',
+      authDomain: 'custom-cider-j3zd3.firebaseapp.com',
+      projectId: 'custom-cider-j3zd3',
+      storageBucket: 'custom-cider-j3zd3.firebasestorage.app',
+      messagingSenderId: '503804005609',
+      appId: '1:503804005609:web:321ec0e9524f02e261b478',
+      firestoreDatabaseId: 'europe2027-hub-db'
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    const authBtns = document.querySelectorAll('[data-cloud-auth-btn]');
+    const statusEl = document.getElementById('cloud-sync-status');
+    const errorEl = document.getElementById('cloud-sync-error');
+    const unsubs = [];
+
+    function showError(msg) {
+      if (!errorEl) return;
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+    }
+    function clearError() {
+      if (!errorEl) return;
+      errorEl.textContent = '';
+      errorEl.classList.add('hidden');
+    }
+    function setStatus(text) {
+      if (statusEl) statusEl.textContent = text;
+    }
+    function handleFirestoreError(error, operationType, path) {
+      const u = auth.currentUser;
+      const errInfo = {
+        error: error instanceof Error ? error.message : String(error),
+        operationType,
+        path,
+        authInfo: {
+          userId: u?.uid || null,
+          email: u?.email || null,
+          emailVerified: u?.emailVerified || false,
+          isAnonymous: u?.isAnonymous || false,
+          tenantId: u?.tenantId || null,
+          providerInfo: (u?.providerData || []).map(p => ({ providerId: p.providerId, email: p.email }))
+        }
+      };
+      console.error('Firestore Error:', JSON.stringify(errInfo));
+      showError(`雲端同步失敗（${operationType}）：${errInfo.error}`);
+    }
+
+    function updateAuthUI(user) {
+      authBtns.forEach(btn => {
+        if (user) {
+          btn.textContent = `✅ ${user.displayName || '已同步'}（登出）`;
+          btn.title = user.email || '';
+        } else {
+          btn.textContent = '☁️ 登入同步';
+          btn.title = '登入 Google 開啟跨裝置即時同步';
+        }
+      });
+      setStatus(user ? `已即時同步（${user.email || 'Google 帳戶'}）` : '本機暫存（登入 Google 開啟同步）');
+    }
+
+    function clearListeners() {
+      while (unsubs.length) {
+        const fn = unsubs.pop();
+        try { fn(); } catch {}
+      }
+    }
+
+    function sanitizeItems(obj) {
+      const out = {};
+      if (!obj || typeof obj !== 'object') return out;
+      const entries = Object.entries(obj).slice(0, 150);
+      for (const [k, v] of entries) {
+        if (k && typeof k === 'string') out[k] = !!v;
+      }
+      return out;
+    }
+
+    async function pushList(listId, items) {
+      const user = auth.currentUser;
+      if (!user) return;
+      const path = `users/${user.uid}/checklists/${listId}`;
+      try {
+        clearError();
+        await setDoc(doc(db, 'users', user.uid, 'checklists', listId), {
+          ownerId: user.uid,
+          items: sanitizeItems(items),
+          updatedAt: serverTimestamp()
+        });
+        setStatus(`已同步（${new Date().toLocaleTimeString('zh-HK', { hour12: false, hour: '2-digit', minute: '2-digit' })}）`);
+      } catch (err) {
+        handleFirestoreError(err, 'write', path);
+      }
+    }
+
+    window.eu2027Sync = { push: pushList };
+
+    function attachListeners(user) {
+      clearListeners();
+      ['prep', 'pack'].forEach(listId => {
+        const path = `users/${user.uid}/checklists/${listId}`;
+        let initialized = false;
+        const unsub = onSnapshot(
+          doc(db, 'users', user.uid, 'checklists', listId),
+          snap => {
+            if (snap.exists()) {
+              const data = snap.data();
+              if (data && data.items && window.eu2027ChecklistBridge) {
+                window.eu2027ChecklistBridge.applyRemote(listId, data.items);
+              }
+              initialized = true;
+            } else if (!initialized) {
+              initialized = true;
+              const localKey = listId === 'prep' ? 'eu2027_prep' : 'eu2027_pack';
+              const localItems = window.eu2027ChecklistBridge ? window.eu2027ChecklistBridge.load(localKey) : {};
+              if (Object.keys(localItems || {}).length > 0) {
+                pushList(listId, localItems);
+              }
+            }
+          },
+          err => handleFirestoreError(err, 'get', path)
+        );
+        unsubs.push(unsub);
+      });
+    }
+
+    authBtns.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        clearError();
+        if (auth.currentUser) {
+          await signOut(auth);
+          return;
+        }
+        const standaloneUrl = new URL(window.location.href);
+        if (standaloneUrl.hostname === '127.0.0.1') {
+          standaloneUrl.hostname = 'localhost';
+          window.location.replace(standaloneUrl.toString());
+          return;
+        }
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (err) {
+          const code = err && err.code ? err.code : '';
+          if (['auth/popup-blocked', 'auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/unauthorized-domain'].includes(code)) {
+            showError('請用系統瀏覽器開啟網址再登入 Google（例如 Safari / Chrome），避免內嵌視窗阻擋彈出視窗。');
+          } else {
+            showError(`登入失敗：${err && err.message ? err.message : code}`);
+          }
+        }
+      });
+    });
+
+    onAuthStateChanged(auth, user => {
+      updateAuthUI(user);
+      if (user) {
+        attachListeners(user);
+      } else {
+        clearListeners();
+      }
+    });
   </script>
 </body>
 </html>

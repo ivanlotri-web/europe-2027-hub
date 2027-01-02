@@ -1,0 +1,33 @@
+{
+  "entities": {
+    "Checklist": {
+      "title": "Checklist",
+      "description": "Per-user synced checklist state for pre-departure and packing lists.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the checklist owner."
+        },
+        "items": {
+          "type": "object",
+          "description": "Map of checklist item ID to checked boolean (max 150 entries)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": ["ownerId", "items", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/checklists/{listId}": {
+      "schema": {
+        "$ref": "#/entities/Checklist"
+      },
+      "description": "Stores synced checkbox states for 'prep' and 'pack' lists, strictly scoped to the signed-in owner."
+    }
+  }
+}
